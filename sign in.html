@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Velocity Motors | Sign Up</title>
+    <link rel="icon" href="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68dcee2d9f8b3a7abc33936c/3627fb86d_logo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <style>
+      .gradient-bg {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+      .card-gradient {
+        background: linear-gradient(145deg, #1f2937, #111827);
+      }
+      .input-field {
+        transition: all 0.3s ease;
+      }
+      .input-field:focus {
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5);
+      }
+      .strength-meter {
+        height: 4px;
+        transition: all 0.3s ease;
+      }
+      .google-btn {
+        background: #4285F4;
+        color: white;
+        transition: all 0.3s ease;
+      }
+      .google-btn:hover {
+        background: #357ae8;
+        transform: translateY(-2px);
+      }
+      .custom-google-btn {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 12px 16px;
+        border-radius: 8px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body class="bg-black text-white font-sans min-h-screen">
+    
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center hidden">
+      <div class="text-center">
+        <div class="inline-block animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-blue-500 mb-4"></div>
+        <p id="loadingMessage" class="text-white text-lg">Creating Account...</p>
+      </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="min-h-screen flex">
+      <!-- Left Side - Branding -->
+      <div class="hidden lg:flex lg:w-1/2 relative overflow-hidden">
+        <!-- Background with parallax -->
+        <div class="absolute inset-0">
+          <img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" 
+               alt="Supercar" 
+               class="w-full h-full object-cover scale-110 animate-zoom-slow">
+          <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-transparent"></div>
+        </div>
+        
+        <!-- Content -->
+        <div class="relative z-10 p-12 flex flex-col justify-between h-full">
+          <div>
+            <div class="flex items-center space-x-3 mb-8">
+              <img src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68dcee2d9f8b3a7abc33936c/3627fb86d_logo.png" 
+                   class="h-10" alt="Velocity Logo" />
+              <h1 class="text-2xl font-bold">VELOCITY MOTORS</h1>
+            </div>
+            
+            <div class="mt-16 max-w-lg">
+              <h2 class="text-4xl font-bold mb-4">Join the Future</h2>
+              <p class="text-gray-300 text-lg mb-8">
+                Create your Velocity account to unlock exclusive access to premium vehicle data, analytics, and features.
+              </p>
+              
+              <div class="space-y-6">
+                <div class="flex items-center space-x-4">
+                  <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center">
+                    <i class="fas fa-database text-white"></i>
+                  </div>
+                  <div>
+                    <h3 class="font-semibold">Extensive Database</h3>
+                    <p class="text-gray-400 text-sm">Access 1000+ vehicles with real-time specs</p>
+                  </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                  <div class="w-10 h-10 rounded-full bg-purple-600 flex items-center justify-center">
+                    <i class="fas fa-filter text-white"></i>
+                  </div>
+                  <div>
+                    <h3 class="font-semibold">Advanced Filters</h3>
+                    <p class="text-gray-400 text-sm">Find your perfect vehicle with smart filters</p>
+                  </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                  <div class="w-10 h-10 rounded-full bg-green-600 flex items-center justify-center">
+                    <i class="fas fa-heart text-white"></i>
+                  </div>
+                  <div>
+                    <h3 class="font-semibold">Save Favorites</h3>
+                    <p class="text-gray-400 text-sm">Bookmark and compare your favorite vehicles</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="text-gray-400 text-sm">
+            <p>Already have an account? <a href="login.html" class="text-blue-400 hover:text-blue-300">Sign in here</a></p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Right Side - Signup Form -->
+      <div class="w-full lg:w-1/2 flex items-center justify-center p-8">
+        <div class="max-w-md w-full">
+          <!-- Logo for mobile -->
+          <div class="lg:hidden flex justify-center mb-8">
+            <div class="flex items-center space-x-3">
+              <img src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68dcee2d9f8b3a7abc33936c/3627fb86d_logo.png" 
+                   class="h-10" alt="Velocity Logo" />
+              <h1 class="text-2xl font-bold">VELOCITY</h1>
+            </div>
+          </div>
+          
+          <div class="text-center mb-8">
+            <h2 class="text-3xl font-bold text-white mb-2">Create Account</h2>
+            <p class="text-gray-400">Join Velocity Motors today</p>
+          </div>
+          
+          <!-- Signup Form -->
+          <div class="card-gradient rounded-2xl p-8 border border-gray-800 shadow-2xl">
+            <!-- Custom Google Sign-In Button (Simulated) -->
+            <button id="customGoogleSignIn" class="custom-google-btn google-btn mb-6">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" 
+                   alt="Google Logo" class="w-5 h-5">
+              <span>Sign up with Google</span>
+            </button>
+            
+            <!-- Google Setup Instructions (Hidden by default) -->
+            <div id="googleSetupInfo" class="bg-yellow-900/20 border border-yellow-700 rounded-lg p-4 mb-6 hidden">
+              <div class="flex items-start">
+                <i class="fas fa-info-circle text-yellow-400 mt-1 mr-3"></i>
+                <div>
+                  <h4 class="font-semibold text-yellow-300 mb-1">Google Sign-In Setup Required</h4>
+                  <p class="text-yellow-200 text-sm mb-2">
+                    To enable real Google Sign-In, you need to:
+                  </p>
+                  <ol class="text-yellow-100 text-xs list-decimal pl-4 space-y-1">
+                    <li>Go to <a href="https://console.cloud.google.com" target="_blank" class="underline">Google Cloud Console</a></li>
+                    <li>Create a new project or select existing one</li>
+                    <li>Enable "Google Identity Services" API</li>
+                    <li>Create OAuth 2.0 credentials (Web application type)</li>
+                    <li>Add your domain to authorized origins</li>
+                    <li>Copy your Client ID and paste it in the CONFIG section below</li>
+                  </ol>
+                </div>
+              </div>
+              <button id="setupGoogleBtn" class="mt-3 w-full bg-yellow-600 hover:bg-yellow-700 text-white py-2 rounded-lg text-sm">
+                I've Set Up Google Console
+              </button>
+            </div>
+            
+            <!-- Or separator -->
+            <div class="relative my-6">
+              <div class="absolute inset-0 flex items-center">
+                <div class="w-full border-t border-gray-700"></div>
+              </div>
+              <div class="relative flex justify-center text-sm">
+                <span class="px-4 bg-gray-900 text-gray-400">Or sign up with email</span>
+              </div>
+            </div>
+            
+            <form id="signupForm" class="space-y-6">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label class="block text-sm font-medium text-gray-300 mb-2">First Name</label>
+                  <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                      <i class="fas fa-user text-gray-500"></i>
+                    </div>
+                    <input 
+                      type="text" 
+                      id="firstName"
+                      required
+                      class="w-full pl-10 pr-4 py-3 bg-gray-800 border border-gray-700 rounded-lg input-field text-white placeholder-gray-500 focus:outline-none focus:border-blue-500"
+                      placeholder="John"
+                      autocomplete="given-name"
+                    >
+                  </div>
+                </div>
+                
+                <div>
+                  <label class="block text-sm font-medium text-gray-300 mb-2">Last Name</label>
+                  <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                      <i class="fas fa-user text-gray-500"></i>
+                    </div>
+                    <input 
+                      type="text" 
+                      id="lastName"
+                      required
+                      class="w-full pl-10 pr-4 py-3 bg-gray-800 border border-gray-700 rounded-lg input-field text-white placeholder-gray-500 focus:outline-none focus:border-blue-500"
+                      placeholder="Doe"
+                      autocomplete="family-name"
+                    >
+                  </div>
+                </div>
+              </div>
+              
+              <div>
+                <label class="block text-sm font-medium text-gray-300 mb-2">Email Address</label>
+                <div class="relative">
+                  <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <i class="fas fa-envelope text-gray-500"></i>
+                  </div>
+                  <input 
+                    type="email" 
+                    id="signupEmail"
+                    required
+                    class="w-full pl-10 pr-4 py-3 bg-gray-800 border border-gray-700 rounded-lg input-field text-white placeholder-gray-500 focus:outline-none focus:border-blue-500"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                  >
+                </div>
+                <p id="emailError" class="text-red-400 text-xs mt-1 hidden"></p>
+              </div>
+              
+              <div>
+                <label class="block text-sm font-medium text-gray-300 mb-2">Password</label>
+                <div class="relative">
+                  <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <i class="fas fa-lock text-gray-500"></i>
+                  </div>
+                  <input 
+                    type="password" 
+                    id="signupPassword"
+                    required
+                    class="w-full pl-10 pr-10 py-3 bg-gray-800 border border-gray-700 rounded-lg input-field text-white placeholder-gray-500 focus:outline-none focus:border-blue-500"
+                    placeholder="Create a strong password"
+                    autocomplete="new-password"
+                  >
+                  <button 
+                    type="button" 
+                    id="toggleSignupPassword"
+                    class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500 hover:text-gray-400"
+                  >
+                    <i class="fas fa-eye"></i>
+                  </button>
+                </div>
+                
+                <!-- Password Strength Meter -->
+                <div class="mt-2 space-y-2">
+                  <div class="flex justify-between text-xs">
+                    <span class="text-gray-400">Password strength:</span>
+                    <span id="passwordStrength" class="font-semibold">None</span>
+                  </div>
+                  <div class="w-full bg-gray-700 rounded-full h-1">
+                    <div id="strengthMeter" class="strength-meter rounded-full bg-red-500 w-0"></div>
+                  </div>
+                  <ul class="text-xs text-gray-400 space-y-1 mt-2">
+                    <li id="lengthCheck" class="flex items-center">
+                      <i class="fas fa-times text-red-400 mr-2"></i>
+                      At least 8 characters
+                    </li>
+                    <li id="uppercaseCheck" class="flex items-center">
+                      <i class="fas fa-times text-red-400 mr-2"></i>
+                      Contains uppercase letter
+                    </li>
+                    <li id="lowercaseCheck" class="flex items-center">
+                      <i class="fas fa-times text-red-400 mr-2"></i>
+                      Contains lowercase letter
+                    </li>
+                    <li id="numberCheck" class="flex items-center">
+                      <i class="fas fa-times text-red-400 mr-2"></i>
+                      Contains number
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              
+              <div>
+                <label class="block text-sm font-medium text-gray-300 mb-2">Confirm Password</label>
+                <div class="relative">
+                  <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <i class="fas fa-lock text-gray-500"></i>
+                  </div>
+                  <input 
+                    type="password" 
+                    id="confirmPassword"
+                    required
+                    class="w-full pl-10 pr-4 py-3 bg-gray-800 border border-gray-700 rounded-lg input-field text-white placeholder-gray-500 focus:outline-none focus:border-blue-500"
+                    placeholder="Confirm your password"
+                    autocomplete="new-password"
+                  >
+                </div>
+                <p id="confirmError" class="text-red-400 text-xs mt-1 hidden"></p>
+              </div>
+              
+              <div class="flex items-center">
+                <input 
+                  type="checkbox" 
+                  id="terms"
+                  required
+                  class="h-4 w-4 text-blue-600 bg-gray-800 border-gray-700 rounded focus:ring-blue-500 focus:ring-offset-gray-900"
+                >
+                <label for="terms" class="ml-2 block text-sm text-gray-300">
+                  I agree to the 
+                  <a href="#" class="text-blue-400 hover:text-blue-300">Terms of Service</a> 
+                  and 
+                  <a href="#" class="text-blue-400 hover:text-blue-300">Privacy Policy</a>
+                </label>
+              </div>
+              
+              <div class="flex items-center">
+                <input 
+                  type="checkbox" 
+                  id="newsletter"
+                  class="h-4 w-4 text-blue-600 bg-gray-800 border-gray-700 rounded focus:ring-blue-500 focus:ring-offset-gray-900"
+                >
+                <label for="newsletter" class="ml-2 block text-sm text-gray-300">
+                  Send me product updates and newsletters
+                </label>
+              </div>
+              
+              <button 
+                type="submit"
+                id="signupButton"
+                class="w-full gradient-bg text-white font-semibold py-3 px-4 rounded-lg hover:opacity-90 transition-all duration-300 transform hover:scale-[1.02] shadow-lg"
+              >
+                <span id="signupButtonText">Create Account</span>
+                <i class="fas fa-user-plus ml-2"></i>
+              </button>
+            </form>
+            
+            <div class="mt-8 text-center">
+              <p class="text-gray-400">
+                Already have an account?
+                <a href="login.html" class="text-blue-400 hover:text-blue-300 font-semibold ml-2 transition-colors">
+                  Sign in here
+                </a>
+              </p>
+            </div>
+          </div>
+          
+          <!-- Back to Home -->
+          <div class="mt-6 text-center">
+            <a href="index.html" class="text-gray-400 hover:text-white transition-colors inline-flex items-center">
+              <i class="fas fa-arrow-left mr-2"></i>
+              Back to Home
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Configuration - REPLACE WITH YOUR ACTUAL GOOGLE CREDENTIALS
+      const CONFIG = {
+        GOOGLE_CLIENT_ID: 'YOUR_GOOGLE_CLIENT_ID_HERE', // Replace with your actual Client ID
+        USE_SIMULATED_GOOGLE: true // Set to false when you have real Google credentials
+      };
+      
+      // User Database (Initialize if not exists)
+      if (!localStorage.getItem('velocity_users')) {
+        localStorage.setItem('velocity_users', JSON.stringify([]));
+      }
+      
+      // Initialize
+      document.addEventListener('DOMContentLoaded', () => {
+        console.log('Velocity Motors Signup Page v1.0');
+        
+        // Check if user is already logged in
+        const currentUser = localStorage.getItem('current_user');
+        if (currentUser) {
+          showToast('You are already logged in', 'info');
+          setTimeout(() => {
+            window.location.href = 'index.html';
+          }, 1500);
+          return;
+        }
+        
+        setupEventListeners();
+        setupAnimations();
+        
+        // Check if Google credentials are configured
+        if (CONFIG.GOOGLE_CLIENT_ID === 'YOUR_GOOGLE_CLIENT_ID_HERE') {
+          // Show setup instructions
+          document.getElementById('googleSetupInfo').classList.remove('hidden');
+        }
+      });
+      
+      // Setup Event Listeners
+      function setupEventListeners() {
+        const signupForm = document.getElementById('signupForm');
+        const togglePassword = document.getElementById('toggleSignupPassword');
+        const passwordInput = document.getElementById('signupPassword');
+        const confirmInput = document.getElementById('confirmPassword');
+        const emailInput = document.getElementById('signupEmail');
+        const customGoogleBtn = document.getElementById('customGoogleSignIn');
+        const setupGoogleBtn = document.getElementById('setupGoogleBtn');
+        
+        // Toggle password visibility
+        if (togglePassword) {
+          togglePassword.addEventListener('click', () => {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            togglePassword.querySelector('i').classList.toggle('fa-eye');
+            togglePassword.querySelector('i').classList.toggle('fa-eye-slash');
+          });
+        }
+        
+        // Real-time password strength checking
+        if (passwordInput) {
+          passwordInput.addEventListener('input', checkPasswordStrength);
+        }
+        
+        // Real-time password confirmation checking
+        if (confirmInput) {
+          confirmInput.addEventListener('input', checkPasswordMatch);
+        }
+        
+        // Real-time email validation
+        if (emailInput) {
+          emailInput.addEventListener('blur', checkEmailAvailability);
+        }
+        
+        // Handle form submission
+        if (signupForm) {
+          signupForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            await handleSignup();
+          });
+        }
+        
+        // Custom Google Sign-In button
+        if (customGoogleBtn) {
+          customGoogleBtn.addEventListener('click', handleGoogleSignIn);
+        }
+        
+        // Setup Google button
+        if (setupGoogleBtn) {
+          setupGoogleBtn.addEventListener('click', () => {
+            const newClientId = prompt('Please enter your Google Client ID:');
+            if (newClientId && newClientId.trim() !== '' && newClientId !== 'YOUR_GOOGLE_CLIENT_ID_HERE') {
+              CONFIG.GOOGLE_CLIENT_ID = newClientId.trim();
+              document.getElementById('googleSetupInfo').classList.add('hidden');
+              showToast('Google Client ID saved!', 'success');
+              initializeGoogleSignIn();
+            }
+          });
+        }
+      }
+      
+      // Handle Google Sign-In (Simulated for demo)
+      function handleGoogleSignIn() {
+        if (CONFIG.GOOGLE_CLIENT_ID === 'YOUR_GOOGLE_CLIENT_ID_HERE') {
+          // Show demo Google Sign-In modal
+          showDemoGoogleSignIn();
+        } else {
+          // Initialize real Google Sign-In
+          initializeGoogleSignIn();
+        }
+      }
+      
+      // Show demo Google Sign-In modal
+      function showDemoGoogleSignIn() {
+        // Create modal
+        const modal = document.createElement('div');
+        modal.className = 'fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4';
+        modal.innerHTML = `
+          <div class="bg-gray-900 rounded-2xl border border-gray-700 max-w-md w-full p-8">
+            <div class="flex justify-between items-center mb-6">
+              <h3 class="text-xl font-bold text-white">Google Sign-In Demo</h3>
+              <button id="closeDemoModal" class="text-gray-400 hover:text-white">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+            
+            <p class="text-gray-300 mb-6">
+              This is a simulation of Google Sign-In. In a real application, you would be redirected to Google's authentication page.
+            </p>
+            
+            <div class="space-y-4">
+              <div class="bg-gray-800 p-4 rounded-lg">
+                <label class="block text-sm font-medium text-gray-300 mb-2">Demo Google Account</label>
+                <input 
+                  type="email" 
+                  id="demoGoogleEmail"
+                  class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-3 text-white"
+                  placeholder="demo@example.com"
+                  value="demo.user@gmail.com"
+                >
+              </div>
+              
+              <div class="bg-gray-800 p-4 rounded-lg">
+                <label class="block text-sm font-medium text-gray-300 mb-2">Demo Name</label>
+                <input 
+                  type="text" 
+                  id="demoGoogleName"
+                  class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-3 text-white"
+                  placeholder="Demo User"
+                  value="Demo Google User"
+                >
+              </div>
+            </div>
+            
+            <div class="mt-8 flex space-x-4">
+              <button id="cancelDemoBtn" class="flex-1 bg-gray-700 hover:bg-gray-600 text-white py-3 rounded-lg">
+                Cancel
+              </button>
+              <button id="confirmDemoGoogleBtn" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg">
+                Sign In with Google
+              </button>
+            </div>
+            
+            <div class="mt-6 p-4 bg-blue-900/20 border border-blue-700 rounded-lg">
+              <p class="text-blue-300 text-sm">
+                <i class="fas fa-info-circle mr-2"></i>
+                To enable real Google Sign-In, you need to set up OAuth credentials in Google Cloud Console.
+              </p>
+            </div>
+          </div>
+        `;
+        
+        document.body.appendChild(modal);
+        
+        // Add event listeners
+        document.getElementById('closeDemoModal').addEventListener('click', () => {
+          document.body.removeChild(modal);
+        });
+        
+        document.getElementById('cancelDemoBtn').addEventListener('click', () => {
+          document.body.removeChild(modal);
+        });
+        
+        document.getElementById('confirmDemoGoogleBtn').addEventListener('click', () => {
+          const email = document.getElementById('demoGoogleEmail').value;
+          const name = document.getElementById('demoGoogleName').value;
+          
+          // Process demo Google sign-in
+          processDemoGoogleSignIn(email, name);
+          document.body.removeChild(modal);
+        });
+      }
+      
+      // Process demo Google sign-in
+      function processDemoGoogleSignIn(email, name) {
+        showLoading('Signing in with Google...');
+        
+        // Simulate API delay
+        setTimeout(() => {
+          // Generate demo Google user
+          const demoUser = {
+            id: 'google_' + Date.now(),
+            email: email,
+            name: name,
+            firstName: name.split(' ')[0] || 'Google',
+            lastName: name.split(' ').slice(1).join(' ') || 'User',
+            provider: 'google',
+            googleId: 'demo_google_id_' + Date.now(),
+            avatar: generateAvatar(name),
+            emailVerified: true,
+            createdAt: new Date().toISOString(),
+            lastLogin: new Date().toISOString()
+          };
+          
+          // Check if user exists
+          const users = JSON.parse(localStorage.getItem('velocity_users')) || [];
+          const existingUser = users.find(user => user.email === email);
+          
+          if (existingUser) {
+            // Update existing user
+            const updatedUsers = users.map(user => {
+              if (user.email === email) {
+                return { ...user, lastLogin: new Date().toISOString() };
+              }
+              return user;
+            });
+            localStorage.setItem('velocity_users', JSON.stringify(updatedUsers));
+          } else {
+            // Create new user
+            users.push(demoUser);
+            localStorage.setItem('velocity_users', JSON.stringify(users));
+          }
+          
+          // Log user in
+          localStorage.setItem('current_user', JSON.stringify({
+            id: demoUser.id,
+            email: demoUser.email,
+            name: demoUser.name,
+            avatar: demoUser.avatar,
+            provider: 'google',
+            googleId: demoUser.googleId
+          }));
+          
+          hideLoading();
+          showToast(`Welcome ${demoUser.name}! Signed in with Google successfully.`, 'success');
+          
+          // Redirect
+          setTimeout(() => {
+            window.location.href = 'index.html';
+          }, 1500);
+        }, 1500);
+      }
+      
+      // Initialize real Google Sign-In
+      function initializeGoogleSignIn() {
+        // Check if Google API script is loaded
+        if (!document.querySelector('script[src*="accounts.google.com"]')) {
+          // Load Google Identity Services
+          const script = document.createElement('script');
+          script.src = 'https://accounts.google.com/gsi/client';
+          script.async = true;
+          script.defer = true;
+          document.head.appendChild(script);
+          
+          script.onload = () => {
+            setupRealGoogleSignIn();
+          };
+        } else {
+          setupRealGoogleSignIn();
+        }
+      }
+      
+      // Setup real Google Sign-In
+      function setupRealGoogleSignIn() {
+        if (typeof google === 'undefined') {
+          console.error('Google API not loaded');
+          showToast('Google Sign-In service failed to load', 'error');
+          return;
+        }
+        
+        google.accounts.id.initialize({
+          client_id: CONFIG.GOOGLE_CLIENT_ID,
+          callback: handleRealGoogleResponse,
+          auto_select: false,
+          cancel_on_tap_outside: true
+        });
+        
+        // Render button
+        google.accounts.id.renderButton(
+          document.getElementById('customGoogleSignIn'),
+          {
+            type: 'standard',
+            theme: 'outline',
+            size: 'large',
+            text: 'signup_with',
+            width: '100%'
+          }
+        );
+      }
+      
+      // Handle real Google response
+      function handleRealGoogleResponse(response) {
+        showLoading('Signing in with Google...');
+        
+        // Decode JWT token
+        const token = response.credential;
+        const payload = JSON.parse(atob(token.split('.')[1]));
+        
+        // Process real Google user
+        const realUser = {
+          id: payload.sub,
+          email: payload.email,
+          email_verified: payload.email_verified,
+          name: payload.name,
+          firstName: payload.given_name,
+          lastName: payload.family_name,
+          picture: payload.picture,
+          provider: 'google',
+          googleId: payload.sub
+        };
+        
+        // Save and login
+        processRealGoogleUser(realUser);
+      }
+      
+      // Process real Google user
+      function processRealGoogleUser(googleUser) {
+        const users = JSON.parse(localStorage.getItem('velocity_users')) || [];
+        const existingUser = users.find(user => user.email === googleUser.email);
+        
+        if (existingUser) {
+          // Update login time
+          const updatedUsers = users.map(user => {
+            if (user.email === googleUser.email) {
+              return { ...user, lastLogin: new Date().toISOString() };
+            }
+            return user;
+          });
+          localStorage.setItem('velocity_users', JSON.stringify(updatedUsers));
+        } else {
+          // Create new user
+          const newUser = {
+            id: googleUser.id,
+            firstName: googleUser.firstName || googleUser.name.split(' ')[0] || 'Google',
+            lastName: googleUser.lastName || googleUser.name.split(' ').slice(1).join(' ') || 'User',
+            email: googleUser.email,
+            password: null,
+            provider: 'google',
+            googleId: googleUser.googleId,
+            avatar: googleUser.picture || generateAvatar(
+              (googleUser.firstName || 'G')[0] + (googleUser.lastName || 'U')[0]
+            ),
+            newsletter: false,
+            emailVerified: googleUser.email_verified,
+            createdAt: new Date().toISOString(),
+            lastLogin: new Date().toISOString()
+          };
+          
+          users.push(newUser);
+          localStorage.setItem('velocity_users', JSON.stringify(users));
+        }
+        
+        // Create session
+        const userSession = {
+          id: googleUser.id,
+          email: googleUser.email,
+          name: googleUser.name || `${googleUser.firstName} ${googleUser.lastName}`,
+          avatar: googleUser.picture || generateAvatar(
+            (googleUser.firstName || 'G')[0] + (googleUser.lastName || 'U')[0]
+          ),
+          provider: 'google',
+          googleId: googleUser.googleId
+        };
+        
+        localStorage.setItem('current_user', JSON.stringify(userSession));
+        
+        hideLoading();
+        showToast(`Welcome ${userSession.name}!`, 'success');
+        
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 1500);
+      }
+      
+      // Show loading
+      function showLoading(message = 'Loading...') {
+        document.getElementById('loadingMessage').textContent = message;
+        document.getElementById('loadingOverlay').classList.remove('hidden');
+      }
+      
+      // Hide loading
+      function hideLoading() {
+        document.getElementById('loadingOverlay').classList.add('hidden');
+      }
+      
+      // Check Password Strength
+      function checkPasswordStrength() {
+        const password = document.getElementById('signupPassword').value;
+        const strengthText = document.getElementById('passwordStrength');
+        const strengthMeter = document.getElementById('strengthMeter');
+        
+        if (!password || !strengthText || !strengthMeter) return;
+        
+        // Reset checks
+        const checks = {
+          length: false,
+          uppercase: false,
+          lowercase: false,
+          number: false
+        };
+        
+        // Check length
+        checks.length = password.length >= 8;
+        const lengthCheck = document.getElementById('lengthCheck');
+        if (lengthCheck) {
+          lengthCheck.innerHTML = 
+            `<i class="fas fa-${checks.length ? 'check' : 'times'} text-${checks.length ? 'green' : 'red'}-400 mr-2"></i>At least 8 characters`;
+        }
+        
+        // Check uppercase
+        checks.uppercase = /[A-Z]/.test(password);
+        const uppercaseCheck = document.getElementById('uppercaseCheck');
+        if (uppercaseCheck) {
+          uppercaseCheck.innerHTML = 
+            `<i class="fas fa-${checks.uppercase ? 'check' : 'times'} text-${checks.uppercase ? 'green' : 'red'}-400 mr-2"></i>Contains uppercase letter`;
+        }
+        
+        // Check lowercase
+        checks.lowercase = /[a-z]/.test(password);
+        const lowercaseCheck = document.getElementById('lowercaseCheck');
+        if (lowercaseCheck) {
+          lowercaseCheck.innerHTML = 
+            `<i class="fas fa-${checks.lowercase ? 'check' : 'times'} text-${checks.lowercase ? 'green' : 'red'}-400 mr-2"></i>Contains lowercase letter`;
+        }
+        
+        // Check number
+        checks.number = /\d/.test(password);
+        const numberCheck = document.getElementById('numberCheck');
+        if (numberCheck) {
+          numberCheck.innerHTML = 
+            `<i class="fas fa-${checks.number ? 'check' : 'times'} text-${checks.number ? 'green' : 'red'}-400 mr-2"></i>Contains number`;
+        }
+        
+        // Calculate strength
+        const passedChecks = Object.values(checks).filter(Boolean).length;
+        let strength = 'None';
+        let color = 'red';
+        let width = '0%';
+        
+        if (passedChecks === 4) {
+          strength = 'Strong';
+          color = 'green';
+          width = '100%';
+        } else if (passedChecks >= 3) {
+          strength = 'Good';
+          color = 'blue';
+          width = '75%';
+        } else if (passedChecks >= 2) {
+          strength = 'Fair';
+          color = 'yellow';
+          width = '50%';
+        } else if (passedChecks >= 1) {
+          strength = 'Weak';
+          color = 'orange';
+          width = '25%';
+        }
+        
+        strengthText.textContent = strength;
+        strengthText.className = `font-semibold text-${color}-400`;
+        strengthMeter.className = `strength-meter rounded-full bg-${color}-500`;
+        strengthMeter.style.width = width;
+      }
+      
+      // Check Password Match
+      function checkPasswordMatch() {
+        const password = document.getElementById('signupPassword')?.value;
+        const confirmPassword = document.getElementById('confirmPassword')?.value;
+        const confirmError = document.getElementById('confirmError');
+        
+        if (!confirmPassword) return true;
+        
+        if (password !== confirmPassword) {
+          if (confirmError) {
+            confirmError.textContent = 'Passwords do not match';
+            confirmError.classList.remove('hidden');
+          }
+          const confirmInput = document.getElementById('confirmPassword');
+          if (confirmInput) confirmInput.classList.add('border-red-500');
+          return false;
+        } else {
+          if (confirmError) confirmError.classList.add('hidden');
+          const confirmInput = document.getElementById('confirmPassword');
+          if (confirmInput) confirmInput.classList.remove('border-red-500');
+          return true;
+        }
+      }
+      
+      // Check Email Availability
+      function checkEmailAvailability() {
+        const email = document.getElementById('signupEmail')?.value.trim();
+        const emailError = document.getElementById('emailError');
+        
+        if (!email) return;
+        
+        if (!isValidEmail(email)) {
+          if (emailError) {
+            emailError.textContent = 'Please enter a valid email address';
+            emailError.classList.remove('hidden');
+          }
+          const emailInput = document.getElementById('signupEmail');
+          if (emailInput) emailInput.classList.add('border-red-500');
+          return false;
+        }
+        
+        // Check if email already exists
+        const users = JSON.parse(localStorage.getItem('velocity_users')) || [];
+        const emailExists = users.some(user => user.email === email);
+        
+        if (emailExists) {
+          if (emailError) {
+            emailError.textContent = 'This email is already registered';
+            emailError.classList.remove('hidden');
+          }
+          const emailInput = document.getElementById('signupEmail');
+          if (emailInput) emailInput.classList.add('border-red-500');
+          return false;
+        } else {
+          if (emailError) emailError.classList.add('hidden');
+          const emailInput = document.getElementById('signupEmail');
+          if (emailInput) emailInput.classList.remove('border-red-500');
+          return true;
+        }
+      }
+      
+      // Handle Signup
+      async function handleSignup() {
+        // Get form values
+        const firstName = document.getElementById('firstName')?.value.trim();
+        const lastName = document.getElementById('lastName')?.value.trim();
+        const email = document.getElementById('signupEmail')?.value.trim();
+        const password = document.getElementById('signupPassword')?.value;
+        const confirmPassword = document.getElementById('confirmPassword')?.value;
+        const termsAccepted = document.getElementById('terms')?.checked;
+        const newsletter = document.getElementById('newsletter')?.checked;
+        
+        // Validate all fields
+        if (!firstName || !lastName || !email || !password || !confirmPassword) {
+          showToast('Please fill in all required fields', 'error');
+          return;
+        }
+        
+        if (!isValidEmail(email)) {
+          showToast('Please enter a valid email address', 'error');
+          return;
+        }
+        
+        if (!checkEmailAvailability()) {
+          return;
+        }
+        
+        if (password.length < 8) {
+          showToast('Password must be at least 8 characters long', 'error');
+          return;
+        }
+        
+        if (!checkPasswordMatch()) {
+          showToast('Passwords do not match', 'error');
+          return;
+        }
+        
+        if (!termsAccepted) {
+          showToast('Please accept the Terms of Service', 'error');
+          return;
+        }
+        
+        // Show loading state
+        const signupButton = document.getElementById('signupButton');
+        const originalText = signupButton.innerHTML;
+        signupButton.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Creating Account...';
+        signupButton.disabled = true;
+        
+        // Simulate API call delay
+        await new Promise(resolve => setTimeout(resolve, 1500));
+        
+        // Create user object
+        const user = {
+          id: generateUserId(),
+          firstName,
+          lastName,
+          email,
+          password, // In real app, this would be hashed
+          provider: 'email',
+          newsletter,
+          avatar: generateAvatar(firstName.charAt(0) + lastName.charAt(0)),
+          createdAt: new Date().toISOString(),
+          lastLogin: null
+        };
+        
+        // Save user to database
+        const users = JSON.parse(localStorage.getItem('velocity_users')) || [];
+        users.push(user);
+        localStorage.setItem('velocity_users', JSON.stringify(users));
+        
+        // Log user in automatically
+        localStorage.setItem('current_user', JSON.stringify({
+          id: user.id,
+          email: user.email,
+          name: `${firstName} ${lastName}`,
+          avatar: user.avatar,
+          provider: 'email'
+        }));
+        
+        showToast('Account created successfully! Welcome to Velocity!', 'success');
+        
+        // Redirect to home page after delay
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 2000);
+      }
+      
+      // Generate unique user ID
+      function generateUserId() {
+        return 'user_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+      }
+      
+      // Generate avatar based on initials
+      function generateAvatar(initials) {
+        const colors = ['#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6'];
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        return `https://ui-avatars.com/api/?name=${encodeURIComponent(initials)}&background=${color.replace('#', '')}&color=fff&bold=true&size=128`;
+      }
+      
+      // Email validation
+      function isValidEmail(email) {
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return re.test(email);
+      }
+      
+      // Show toast notification
+      function showToast(message, type = 'info') {
+        // Create toast element
+        const toast = document.createElement('div');
+        toast.className = `fixed top-24 right-4 z-50 text-white px-6 py-3 rounded-lg shadow-lg transition-all duration-300 transform translate-x-full ${
+          type === 'success' ? 'bg-green-600' :
+          type === 'error' ? 'bg-red-600' :
+          type === 'warning' ? 'bg-yellow-600' : 'bg-blue-600'
+        }`;
+        toast.innerHTML = `
+          <div class="flex items-center space-x-3">
+            <i class="fas ${
+              type === 'success' ? 'fa-check-circle' :
+              type === 'error' ? 'fa-exclamation-circle' :
+              type === 'warning' ? 'fa-exclamation-triangle' : 'fa-info-circle'
+            }"></i>
+            <span>${message}</span>
+          </div>
+        `;
+        
+        document.body.appendChild(toast);
+        
+        // Animate in
+        setTimeout(() => {
+          toast.classList.remove('translate-x-full');
+          toast.classList.add('translate-x-0');
+        }, 10);
+        
+        // Auto remove after 5 seconds
+        setTimeout(() => {
+          toast.classList.remove('translate-x-0');
+          toast.classList.add('translate-x-full');
+          setTimeout(() => {
+            if (toast.parentNode) {
+              toast.parentNode.removeChild(toast);
+            }
+          }, 300);
+        }, 5000);
+      }
+      
+      // Setup animations
+      function setupAnimations() {
+        // Add zoom animation
+        if (!document.querySelector('style').textContent.includes('animate-zoom-slow')) {
+          const style = document.createElement('style');
+          style.textContent = `
+            .animate-zoom-slow {
+              animation: zoom-slow 20s ease-in-out infinite alternate;
+            }
+            @keyframes zoom-slow {
+              0% { transform: scale(1); }
+              100% { transform: scale(1.1); }
+            }
+          `;
+          document.head.appendChild(style);
+        }
+      }
+    </script>
+  </body>
+</html>

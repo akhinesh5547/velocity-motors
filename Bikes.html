@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Velocity Motors | Bikes Collection</title>
+    <link rel="icon" href="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68dcee2d9f8b3a7abc33936c/3627fb86d_logo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/framer-motion/dist/framer-motion.umd.js"></script>
+  </head>
+  <body class="bg-black text-white font-sans">
+
+    <!-- Navbar -->
+    <header class="fixed w-full z-50 bg-black/80 backdrop-blur-md border-b border-gray-800">
+      <nav class="flex justify-between items-center px-10 py-4">
+        <div class="flex items-center space-x-2">
+          <img src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68dcee2d9f8b3a7abc33936c/3627fb86d_logo.png" class="h-7" alt="Velocity Logo" />
+          <h1 class="text-xl font-bold">VELOCITY</h1>
+        </div>
+        <ul class="hidden md:flex space-x-8 text-sm font-medium">
+          <li><a href="index.html" class="hover:text-blue-400">Home</a></li>
+          <li><a href="Cars.html" class="hover:text-blue-400">Cars</a></li>
+          <li><a href="Bikes.html" class="hover:text-blue-400">Bikes</a></li>
+          <li><a href="all vehicles.html" class="hover:text-blue-400">All Vehicles</a></li>
+          <li><a href="car dealing.html"class="hover:text-blue-400">Car Dealing</a></li>
+          <li><a href="car booking.html"class="hover:text-blue-400">Car Booking</a></li>
+        </ul>
+        <button class="hidden md:block bg-blue-600 hover:bg-blue-700 px-5 py-2 rounded-full text-sm font-semibold">Login</button>
+      </nav>
+    </header>
+<!-- Hero Section -->
+<section class="relative h-screen flex items-center justify-center overflow-hidden">
+  <!-- Background Image -->
+  <div class="absolute inset-0">
+    <img src="bike images/best bike background.jpg" alt="Bikes Background" class="w-full h-full object-cover scale-105 animate-zoom-slow">
+    <div class="absolute inset-0 bg-black/60"></div>
+  </div>
+
+  <!-- Content -->
+  <div class="relative z-10 text-center px-5 max-w-2xl">
+    <p class="text-blue-400 uppercase tracking-wider text-sm mb-3">Ultimate Bike Collection 2024</p>
+    <h1 class="text-5xl md:text-6xl font-extrabold text-white mb-4">
+      Ride <span class="text-blue-500">Beyond Limits</span>
+    </h1>
+    <p class="text-gray-300 text-base md:text-lg mb-8">
+      High-performance motorcycles crafted for thrill-seekers and speed lovers.
+    </p>
+
+    <div class="flex flex-wrap justify-center gap-4">
+      <a href="#featured-bikes" class="bg-blue-600 hover:bg-blue-700 px-7 py-3 rounded-full font-semibold transition-transform transform hover:scale-105">
+        Explore Bikes →
+      </a>
+      <a href="#learn-more" class="border border-gray-500 hover:border-blue-500 hover:text-blue-400 px-7 py-3 rounded-full font-semibold transition-transform transform hover:scale-105">
+        Learn More
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Add Tailwind Animation -->
+<style>
+@keyframes zoom-slow {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+.animate-zoom-slow {
+  animation: zoom-slow 20s ease-in-out infinite;
+}
+</style>
+
+
+</section>
+
+
+    <!-- Featured Bikes -->
+    <section class="py-20 bg-black">
+      <div class="max-w-7xl mx-auto px-6">
+        <h2 class="text-3xl font-bold text-blue-500 mb-6">Top Bikes of the Year</h2>
+        <p class="text-gray-400 mb-12">Our hand-picked selection for speed, style, and performance.</p>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+          <!-- Bike Card -->
+          <div class="bg-gray-900 rounded-2xl overflow-hidden border border-gray-800 hover:border-blue-500 transition">
+            <img src="bike images/Kawasaki Ninja H2R.jpg" class="w-full h-48 object-cover" alt="">
+            <div class="p-5">
+              <h3 class="font-semibold text-lg">Kawasaki Ninja H2R</h3>
+              <p class="text-blue-400 text-sm mb-2">$40,000</p>
+              <p class="text-gray-400 text-sm">Race-bred engineering meets street-legal performance.</p>
+            </div>
+          </div>
+
+          <div class="bg-gray-900 rounded-2xl overflow-hidden border border-gray-800 hover:border-blue-500 transition">
+            <img src="bike images/Duke R.jpg" class="w-full h-48 object-cover" alt="">
+            <div class="p-5">
+              <h3 class="font-semibold text-lg">KTM 1290 Super Duke R</h3>
+              <p class="text-blue-400 text-sm mb-2">$18,000</p>
+              <p class="text-gray-400 text-sm">The “Beast” of naked bikes with unmatched acceleration.</p>
+            </div>
+          </div>
+
+          <div class="bg-gray-900 rounded-2xl overflow-hidden border border-gray-800 hover:border-blue-500 transition">
+            <img src="bike images/Yamaha YZF-R1 2022.jpg" class="w-full h-48 object-cover" alt="">
+            <div class="p-5">
+              <h3 class="font-semibold text-lg">Yamaha YZF-R1</h3>
+              <p class="text-blue-400 text-sm mb-2">$21,500</p>
+              <p class="text-gray-400 text-sm">Supersport bike with MotoGP DNA and cutting-edge tech.</p>
+            </div>
+          </div>
+
+          <div class="bg-gray-900 rounded-2xl overflow-hidden border border-gray-800 hover:border-blue-500 transition">
+            <img src="bike images/Honda CBR1000RR-R.jpg" class="w-full h-48 object-cover" alt="">
+            <div class="p-5">
+              <h3 class="font-semibold text-lg">Honda CBR1000RR-R</h3>
+              <p class="text-blue-400 text-sm mb-2">$28,000</p>
+              <p class="text-gray-400 text-sm">Track-focused design with superb handling and speed.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-10">
+          <button class="bg-blue-600 hover:bg-blue-700 px-8 py-3 rounded-full font-semibold">View All Bikes →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Performance Highlights -->
+    <section class="py-16 bg-gradient-to-r from-blue-700 to-purple-700 text-center">
+      <h2 class="text-3xl font-bold mb-6 text-white">Why Ride With Velocity?</h2>
+      <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-8 px-6">
+        <div class="bg-black/40 p-6 rounded-2xl border border-gray-600 hover:border-white transition">
+          <div class="text-blue-400 text-3xl mb-3">⚡</div>
+          <h3 class="font-bold text-xl mb-2">Speed & Power</h3>
+          <p class="text-gray-200 text-sm">High-performance engines designed for thrill-seekers.</p>
+        </div>
+        <div class="bg-black/40 p-6 rounded-2xl border border-gray-600 hover:border-white transition">
+          <div class="text-blue-400 text-3xl mb-3">🛡️</div>
+          <h3 class="font-bold text-xl mb-2">Safety</h3>
+          <p class="text-gray-200 text-sm">Advanced safety tech and materials for peace of mind.</p>
+        </div>
+        <div class="bg-black/40 p-6 rounded-2xl border border-gray-600 hover:border-white transition">
+          <div class="text-blue-400 text-3xl mb-3">🎯</div>
+          <h3 class="font-bold text-xl mb-2">Precision</h3>
+          <p class="text-gray-200 text-sm">Engineering excellence for perfect control and handling.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-16 bg-black text-center">
+      <h2 class="text-3xl font-bold mb-3 text-blue-500">Ready to Own the Road?</h2>
+      <p class="text-gray-300 mb-8">Browse our premium bike collection and ride like never before.</p>
+      <button class="bg-blue-600 hover:bg-blue-700 px-8 py-3 rounded-full font-semibold">Start Your Journey →</button>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 bg-black border-t border-gray-800 text-center">
+      <img src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68dcee2d9f8b3a7abc33936c/3627fb86d_logo.png" class="h-6 mx-auto mb-2" alt="Velocity Logo" />
+      <h3 class="font-semibold text-white text-sm">Premium Bike Collection</h3>
+      <p class="text-gray-500 text-xs mt-2">© 2024 Velocity. All rights reserved.</p>
+    </footer>
+
+  </body>
+</html>

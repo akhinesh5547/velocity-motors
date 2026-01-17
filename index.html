@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Velocity Motors | Drive the Future</title>
+    <link rel="icon" href="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68dcee2d9f8b3a7abc33936c/3627fb86d_logo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Framer Motion is unused, but kept for completeness -->
+    <script src="https://unpkg.com/framer-motion/dist/framer-motion.umd.js"></script> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js for analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Toast notifications -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+  </head>
+  <body class="bg-black text-white font-sans">
+    
+    <!-- Notification Toast -->
+    <div id="notification" class="fixed top-24 right-4 z-50 hidden bg-blue-600 text-white px-6 py-3 rounded-lg shadow-lg">
+      <span id="notificationText"></span>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center hidden">
+      <div class="text-center">
+        <div class="inline-block animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-blue-500 mb-4"></div>
+        <p class="text-white text-lg">Loading...</p>
+        <p id="loadingText" class="text-gray-400 text-sm mt-2"></p>
+      </div>
+    </div>
+
+    <!-- Modal for Vehicle Details -->
+    <div id="vehicleModal" class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4 hidden">
+      <div class="bg-gray-900 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+        <div class="sticky top-0 bg-gray-900 p-4 flex justify-between items-center border-b border-gray-800">
+          <h2 id="modalTitle" class="text-xl font-bold"></h2>
+          <button onclick="closeModal()" class="text-gray-400 hover:text-white text-2xl">&times;</button>
+        </div>
+        <div id="modalContent" class="p-6">
+          <!-- Content will be loaded here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Dashboard -->
+    <div class="fixed top-20 left-4 z-40 bg-gray-900/90 backdrop-blur-sm rounded-xl p-4 hidden md:block" id="statsPanel">
+      <div class="space-y-2">
+        <div class="flex items-center space-x-2">
+          <div class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+          <span class="text-xs text-gray-400">API Status: <span id="apiStatus" class="text-green-400">Connected</span></span>
+        </div>
+        <div class="text-xs text-gray-400">Vehicles: <span id="vehicleCount" class="text-white">0</span></div>
+        <div class="text-xs text-gray-400">Last Updated: <span id="lastUpdated" class="text-white">-</span></div>
+      </div>
+    </div>
+
+    <!-- Advanced Filter Panel -->
+    <div id="filterPanel" class="fixed right-0 top-1/2 transform -translate-y-1/2 bg-gray-900/90 backdrop-blur-sm rounded-l-xl p-4 z-40 transition-transform duration-300 translate-x-full">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-bold text-sm">Advanced Filters</h3>
+        <button onclick="toggleFilterPanel()" class="text-gray-400 hover:text-white">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">Price Range</label>
+          <div class="flex items-center space-x-2">
+            <input type="number" id="minPrice" placeholder="Min" class="w-20 bg-gray-800 text-white px-2 py-1 rounded text-sm">
+            <span class="text-gray-400">-</span>
+            <input type="number" id="maxPrice" placeholder="Max" class="w-20 bg-gray-800 text-white px-2 py-1 rounded text-sm">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">Vehicle Type</label>
+          <select id="vehicleType" class="w-full bg-gray-800 text-white px-2 py-1 rounded text-sm">
+            <option value="">All Types</option>
+            <option value="Sports Car">Sports Car</option>
+            <option value="SUV">SUV</option>
+            <option value="Sedan">Sedan</option>
+            <option value="Supercar">Supercar</option>
+            <option value="Electric">Electric</option>
+            <option value="Sport Bike">Sport Bike</option>
+            <option value="Naked Bike">Naked Bike</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">Year Range</label>
+          <div class="flex items-center space-x-2">
+            <input type="number" id="minYear" placeholder="Min" min="2010" max="2024" value="2018" class="w-20 bg-gray-800 text-white px-2 py-1 rounded text-sm">
+            <span class="text-gray-400">-</span>
+            <input type="number" id="maxYear" placeholder="Max" min="2010" max="2024" value="2024" class="w-20 bg-gray-800 text-white px-2 py-1 rounded text-sm">
+          </div>
+        </div>
+        <button onclick="applyFiltersToAll()" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded text-sm font-semibold">
+          Apply Filters
+        </button>
+        <button onclick="resetFilters()" class="w-full border border-gray-700 text-gray-400 hover:text-white py-2 rounded text-sm">
+          Reset
+        </button>
+      </div>
+    </div>
+
+    <!-- Filter Toggle Button -->
+    <button onclick="toggleFilterPanel()" class="fixed right-0 top-1/2 transform -translate-y-1/2 bg-blue-600 hover:bg-blue-700 text-white p-3 rounded-l-lg z-30 shadow-lg">
+      <i class="fas fa-filter"></i>
+    </button>
+
+    <!-- Navbar -->
+    <header class="fixed w-full z-50 bg-black/80 backdrop-blur-md border-b border-gray-800">
+      <nav class="flex justify-between items-center px-4 md:px-10 py-4">
+        <div class="flex items-center space-x-2">
+          <img src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68dcee2d9f8b3a7abc33936c/3627fb86d_logo.png" class="h-7" alt="Velocity Logo" />
+          <h1 class="text-xl font-bold">VELOCITY</h1>
+        </div>
+        <ul class="hidden md:flex space-x-8 text-sm font-medium">
+          <li><a href="index.html" class="hover:text-blue-400">Home</a></li>
+          <li><a href="Cars.html" class="hover:text-blue-400">Cars</a></li>
+          <li><a href="Bikes.html" class="hover:text-blue-400">Bikes</a></li>
+          <li><a href="all vehicles.html" class="hover:text-blue-400">All Vehicles</a></li>
+          <li><a href= "car dealing.html" class="hover:text-blue-400">Car Dealing</a></li>
+          <li><a href= "car booking.html" class="hover:text-blue-400">Car Booking</a></li>
+          <li><button onclick="toggleFilterPanel()" class="hover:text-blue-400"><i class="fas fa-sliders-h"></i> Filters</button></li>
+        </ul>
+        
+        <!-- Enhanced Search Bar -->
+        <div class="relative group">
+          <div class="flex items-center">
+            <input 
+              type="text" 
+              id="searchInput" 
+              placeholder="Search vehicles..." 
+              class="bg-gray-800 text-white px-4 py-2 rounded-l-full focus:outline-none focus:ring-2 focus:ring-blue-500 w-40 md:w-64 transition-all duration-300 group-hover:w-48 md:group-hover:w-72"
+              autocomplete="off"
+            >
+            <div class="relative">
+              <button 
+                id="searchButton" 
+                class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-r-full font-semibold transition-all duration-300"
+              >
+                <i class="fas fa-search"></i>
+              </button>
+              <button 
+                id="voiceSearchButton" 
+                class="absolute -right-2 -top-2 bg-green-600 hover:bg-green-700 text-white p-2 rounded-full text-xs hidden md:block"
+                title="Voice Search"
+              >
+                <i class="fas fa-microphone"></i>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Search Suggestions Dropdown -->
+          <div id="searchSuggestions" class="absolute top-full mt-1 w-full bg-gray-800 rounded-lg shadow-xl border border-gray-700 hidden z-40">
+            <div class="p-2 max-h-60 overflow-y-auto">
+              <div class="text-xs text-gray-400 px-3 py-2">Suggestions</div>
+              <div id="suggestionsList"></div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="hidden md:flex items-center space-x-4">
+          <button onclick="showNotification('Live API Connected', 'success')" class="relative">
+            <i class="fas fa-bell text-gray-400 hover:text-blue-400"></i>
+            <span class="absolute -top-1 -right-1 w-2 h-2 bg-green-500 rounded-full animate-ping"></span>
+          </button>
+          <a href="login.html" 
+   target="_blank"
+   rel="noopener noreferrer"
+   class="hidden md:block bg-blue-600 hover:bg-blue-700 px-5 py-2 rounded-full text-sm font-semibold transition-colors text-white no-underline">
+  Login
+</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden pt-16">
+      <!-- Background Image with Parallax -->
+      <div class="absolute inset-0">
+        <div class="parallax-bg" style="transform: translateY(0px);">
+          <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2000&q=80" 
+               alt="Cars Background" 
+               class="w-full h-full object-cover scale-105 animate-zoom-slow">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/80"></div>
+      </div>
+
+      <!-- Content -->
+      <div class="relative z-10 text-center px-5 max-w-4xl">
+        <p class="text-blue-400 uppercase tracking-wider text-sm mb-3 animate-pulse">Live API • Real-time Data • Premium Collection 2024</p>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-4">
+          Drive <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-purple-600">The Future</span>
+        </h1>
+        <p class="text-gray-300 text-base md:text-lg mb-8">
+          Discover the world's most exceptional cars and bikes with <span class="text-blue-400 font-semibold">real-time API data</span>, 
+          powered by live vehicle specifications and pricing.
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-4 mb-8">
+          <a href="#searchResults" onclick="showAllVehicles()" class="bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900 px-5 md:px-7 py-3 rounded-full font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg shadow-blue-500/30">
+            <i class="fas fa-bolt mr-2"></i>Explore Live Collection →
+          </a>
+          <a href="#analytics" onclick="showAnalytics()" class="border border-gray-500 hover:border-blue-500 hover:text-blue-400 px-5 md:px-7 py-3 rounded-full font-semibold transition-all duration-300 transform hover:scale-105">
+            <i class="fas fa-chart-line mr-2"></i>View Analytics
+          </a>
+          <button onclick="fetchRandomVehicle()" class="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 px-5 md:px-7 py-3 rounded-full font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg shadow-purple-500/30">
+            <i class="fas fa-random mr-2"></i>Random Vehicle
+          </button>
+          <!-- New Search API Button -->
+          <button onclick="searchWebForVehicles()" class="bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700 px-5 md:px-7 py-3 rounded-full font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg shadow-orange-500/30">
+            <i class="fas fa-globe mr-2"></i>Search Web for Info
+          </button>
+        </div>
+        
+        <!-- Live Stats -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+          <div class="bg-gray-900/50 backdrop-blur-sm rounded-xl p-4 border border-gray-700">
+            <div class="text-2xl font-bold text-blue-400" id="statsCars">0</div>
+            <div class="text-xs text-gray-400">Cars Available</div>
+          </div>
+          <div class="bg-gray-900/50 backdrop-blur-sm rounded-xl p-4 border border-gray-700">
+            <div class="text-2xl font-bold text-green-400" id="statsBikes">0</div>
+            <div class="text-xs text-gray-400">Bikes Available</div>
+          </div>
+          <div class="bg-gray-900/50 backdrop-blur-sm rounded-xl p-4 border border-gray-700">
+            <div class="text-2xl font-bold text-purple-400" id="statsAvgPrice">$0</div>
+            <div class="text-xs text-gray-400">Average Price</div>
+          </div>
+          <div class="bg-gray-900/50 backdrop-blur-sm rounded-xl p-4 border border-gray-700">
+            <div class="text-2xl font-bold text-yellow-400" id="statsTotal">0</div>
+            <div class="text-xs text-gray-400">Total Vehicles</div>
+          </div>
+        </div>
+        
+        <!-- Quick Search with API Brands -->
+        <div class="mt-8">
+          <p class="text-gray-400 text-sm mb-3">Search Popular Brands:</p>
+          <div class="flex flex-wrap justify-center gap-2">
+            <button onclick="searchBrand('Toyota')" class="bg-gray-800 hover:bg-gray-700 px-3 py-1 rounded-full text-xs transition-all duration-300">
+              <i class="fas fa-car mr-1"></i>Toyota
+            </button>
+            <button onclick="searchBrand('Honda')" class="bg-gray-800 hover:bg-gray-700 px-3 py-1 rounded-full text-xs transition-all duration-300">
+              <i class="fas fa-car mr-1"></i>Honda
+            </button>
+            <button onclick="searchBrand('BMW')" class="bg-gray-800 hover:bg-gray-700 px-3 py-1 rounded-full text-xs transition-all duration-300">
+              <i class="fas fa-car mr-1"></i>BMW
+            </button>
+            <button onclick="searchBrand('Mercedes')" class="bg-gray-800 hover:bg-gray-700 px-3 py-1 rounded-full text-xs transition-all duration-300">
+              <i class="fas fa-car mr-1"></i>Mercedes
+            </button>
+            <button onclick="searchBrand('Ford')" class="bg-gray-800 hover:bg-gray-700 px-3 py-1 rounded-full text-xs transition-all duration-300">
+              <i class="fas fa-car mr-1"></i>Ford
+            </button>
+            <button onclick="searchBrand('Tesla')" class="bg-gray-800 hover:bg-gray-700 px-3 py-1 rounded-full text-xs transition-all duration-300">
+              <i class="fas fa-bolt mr-1"></i>Tesla
+            </button>
+            <button onclick="searchBrand('Porsche')" class="bg-gray-800 hover:bg-gray-700 px-3 py-1 rounded-full text-xs transition-all duration-300">
+              <i class="fas fa-car mr-1"></i>Porsche
+            </button>
+            <button onclick="searchBrand('Ferrari')" class="bg-gray-800 hover:bg-gray-700 px-3 py-1 rounded-full text-xs transition-all duration-300">
+              <i class="fas fa-car mr-1"></i>Ferrari
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Scroll Indicator -->
+      <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+        <i class="fas fa-chevron-down text-blue-400 text-2xl"></i>
+      </div>
+    </section>
+
+    <!-- Search Results Section - MODIFIED TO BE VISIBLE -->
+    <section id="searchResults" class="py-16 bg-gradient-to-b from-black to-gray-900">
+      <div class="max-w-7xl mx-auto px-4 md:px-6">
+        <div class="flex justify-between items-center mb-8">
+          <div>
+            <h2 class="text-2xl md:text-3xl font-bold text-blue-500">Vehicle Collection</h2>
+            <p class="text-gray-400 text-sm" id="resultsInfo">Showing <span id="resultCount">0</span> vehicles in our collection</p>
+          </div>
+          <div class="flex items-center space-x-4">
+            <button onclick="exportResults()" class="bg-green-600 hover:bg-green-700 px-4 py-2 rounded-full text-sm font-semibold">
+              <i class="fas fa-download mr-2"></i>Export
+            </button>
+            <button onclick="refreshVehicleData()" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-full text-sm font-semibold">
+              <i class="fas fa-sync-alt mr-2"></i>Refresh
+            </button>
+            <!-- New Web Search Button -->
+            <button onclick="openWebSearchPanel()" class="bg-orange-600 hover:bg-orange-700 px-4 py-2 rounded-full text-sm font-semibold">
+              <i class="fas fa-search-plus mr-2"></i>Web Search
+            </button>
+          </div>
+        </div>
+        
+        <!-- Sorting Controls -->
+        <div class="flex flex-wrap gap-4 mb-6">
+          <select id="sortBy" onchange="sortResults()" class="bg-gray-800 text-white px-4 py-2 rounded-full text-sm">
+            <option value="relevance">Sort by Relevance</option>
+            <option value="price_low">Price: Low to High</option>
+            <option value="price_high">Price: High to Low</option>
+            <option value="year_new">Year: Newest First</option>
+            <option value="year_old">Year: Oldest First</option>
+            <option value="make">Make: A-Z</option>
+          </select>
+          <button onclick="toggleViewMode()" id="viewToggle" class="bg-gray-800 hover:bg-gray-700 px-4 py-2 rounded-full text-sm">
+            <i class="fas fa-th-large"></i> Grid View
+          </button>
+          <button onclick="applyFiltersToAll()" class="bg-purple-600 hover:bg-purple-700 px-4 py-2 rounded-full text-sm">
+            <i class="fas fa-filter mr-2"></i>Apply Filters
+          </button>
+        </div>
+        
+        <div id="resultsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8">
+          <!-- Vehicle cards will be populated here -->
+        </div>
+        
+        <!-- Pagination -->
+        <div id="pagination" class="mt-8 flex justify-center items-center space-x-2">
+          <button onclick="prevPage()" class="bg-gray-800 hover:bg-gray-700 p-2 rounded-full">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <span class="text-sm text-gray-400" id="pageInfo">Page 1 of 1</span>
+          <button onclick="nextPage()" class="bg-gray-800 hover:bg-gray-700 p-2 rounded-full">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Web Search Panel -->
+    <section id="webSearchPanel" class="py-16 bg-gradient-to-b from-gray-900 to-black hidden">
+      <div class="max-w-7xl mx-auto px-4 md:px-6">
+        <div class="flex justify-between items-center mb-8">
+          <div>
+            <h2 class="text-2xl md:text-3xl font-bold text-orange-500">
+              <i class="fas fa-globe mr-2"></i>Web Search Results
+            </h2>
+            <p class="text-gray-400 text-sm" id="webSearchInfo">Powered by Brave Search API</p>
+          </div>
+          <div class="flex items-center space-x-4">
+            <button onclick="closeWebSearchPanel()" class="bg-gray-800 hover:bg-gray-700 px-4 py-2 rounded-full text-sm font-semibold">
+              <i class="fas fa-times mr-2"></i>Close
+            </button>
+          </div>
+        </div>
+        
+        <!-- Web Search Controls -->
+        <div class="mb-6 p-4 bg-gray-900/50 backdrop-blur-sm rounded-xl border border-gray-800">
+          <div class="flex flex-col md:flex-row gap-4">
+            <input 
+              type="text" 
+              id="webSearchInput" 
+              placeholder="Search the web for vehicle information..." 
+              class="flex-1 bg-gray-800 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
+            >
+            <button onclick="performWebSearch()" class="bg-orange-600 hover:bg-orange-700 text-white px-6 py-3 rounded-lg font-semibold">
+              <i class="fas fa-search mr-2"></i>Search Web
+            </button>
+          </div>
+          <div class="mt-3 text-xs text-gray-400">
+            <i class="fas fa-info-circle mr-1"></i>Search for reviews, news, specifications, and more about vehicles
+          </div>
+        </div>
+        
+        <!-- Web Search Results Container -->
+        <div id="webSearchResultsContainer" class="space-y-4">
+          <!-- Web search results will be populated here -->
+          <div class="text-center py-12 text-gray-500">
+            <i class="fas fa-search text-4xl mb-4"></i>
+            <p>Enter a search term above to find vehicle information from the web</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Advanced Analytics Section -->
+    <section id="analytics" class="py-16 bg-gradient-to-b from-black to-gray-900">
+      <div class="max-w-7xl mx-auto px-4 md:px-6">
+        <h2 class="text-2xl md:text-3xl font-bold text-blue-500 mb-2">Live Analytics Dashboard</h2>
+        <p class="text-gray-400 mb-6">Real-time statistics and insights from our vehicle database</p>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+          <div class="bg-gray-900/50 backdrop-blur-sm rounded-2xl p-6 border border-gray-800">
+            <h3 class="font-bold text-xl mb-4">Price Distribution</h3>
+            <canvas id="priceChart" height="250"></canvas>
+          </div>
+          <div class="bg-gray-900/50 backdrop-blur-sm rounded-2xl p-6 border border-gray-800">
+            <h3 class="font-bold text-xl mb-4">Vehicle Types</h3>
+            <canvas id="typeChart" height="250"></canvas>
+          </div>
+        </div>
+        
+        <div class="bg-gray-900/50 backdrop-blur-sm rounded-2xl p-6 border border-gray-800">
+          <h3 class="font-bold text-xl mb-4">Real-time API Performance</h3>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="text-center p-4">
+              <div class="text-3xl font-bold text-green-400" id="apiSuccessRate">95%</div>
+              <div class="text-sm text-gray-400">Success Rate</div>
+            </div>
+            <div class="text-center p-4">
+              <div class="text-3xl font-bold text-blue-400" id="apiResponseTime">0.8s</div>
+              <div class="text-sm text-gray-400">Avg Response</div>
+            </div>
+            <div class="text-center p-4">
+              <div class="text-3xl font-bold text-yellow-400" id="apiCalls">0</div>
+              <div class="text-sm text-gray-400">Total Calls</div>
+            </div>
+            <div class="text-center p-4">
+              <div class="text-3xl font-bold text-purple-400" id="apiDataSize">0MB</div>
+              <div class="text-sm text-gray-400">Data Processed</div>
+            </div>
+          </div>
+          <!-- New API Status Display -->
+          <div class="mt-4 pt-4 border-t border-gray-800">
+            <div class="flex items-center justify-between">
+              <div class="text-sm text-gray-400">
+                <i class="fas fa-shield-alt mr-2"></i>API Services Status:
+              </div>
+              <div class="flex items-center space-x-4">
+                <span class="text-xs px-2 py-1 rounded-full bg-green-900/30 text-green-400">
+                  <i class="fas fa-check-circle mr-1"></i>NHTSA API
+                </span>
+                <span class="text-xs px-2 py-1 rounded-full bg-orange-900/30 text-orange-400">
+                  <i class="fas fa-satellite-dish mr-1"></i>Brave Search API
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-16 bg-black">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 px-4 md:px-6">
+        <div class="bg-gradient-to-br from-gray-900 to-black p-6 rounded-2xl border border-gray-800 hover:border-blue-500 transition-all duration-300 hover:scale-105">
+          <div class="text-blue-500 text-3xl mb-3"><i class="fas fa-bolt"></i></div>
+          <h3 class="font-bold text-xl mb-2">Live API Integration</h3>
+          <p class="text-gray-400 text-sm">Real-time vehicle data from the NHTSA API for specifications.</p>
+        </div>
+        <div class="bg-gradient-to-br from-gray-900 to-black p-6 rounded-2xl border border-gray-800 hover:border-blue-500 transition-all duration-300 hover:scale-105">
+          <div class="text-green-500 text-3xl mb-3"><i class="fas fa-chart-bar"></i></div>
+          <h3 class="font-bold text-xl mb-2">Advanced Analytics</h3>
+          <p class="text-gray-400 text-sm">Interactive charts and statistics for data-driven vehicle selection.</p>
+        </div>
+        <div class="bg-gradient-to-br from-gray-900 to-black p-6 rounded-2xl border border-gray-800 hover:border-blue-500 transition-all duration-300 hover:scale-105">
+          <div class="text-orange-500 text-3xl mb-3"><i class="fas fa-globe"></i></div>
+          <h3 class="font-bold text-xl mb-2">Web Search Integration</h3>
+          <p class="text-gray-400 text-sm">Search the web for reviews, news, and specifications using Brave Search API.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 bg-black border-t border-gray-800">
+      <div class="max-w-7xl mx-auto px-4 md:px-6">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+          <div>
+            <img src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68dcee2d9f8b3a7abc33936c/3627fb86d_logo.png" class="h-8 mb-4" alt="Velocity Logo" />
+            <p class="text-gray-400 text-sm">Premium Automotive Collection powered by real-time API data.</p>
+          </div>
+          <div>
+            <h4 class="font-bold text-white mb-4">API Services</h4>
+            <ul class="space-y-2">
+              <li><a href="https://vpic.nhtsa.dot.gov/api/" target="_blank" class="text-gray-400 hover:text-blue-400 text-sm">NHTSA API</a></li>
+              <li><a href="https://brave.com/search/api/" target="_blank" class="text-gray-400 hover:text-orange-400 text-sm">Brave Search API</a></li>
+              <li><a href="#" class="text-gray-400 hover:text-blue-400 text-sm">Price Simulation</a></li>
+              <li><a href="#" class="text-gray-400 hover:text-blue-400 text-sm">Fuel Economy Data</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-bold text-white mb-4">Data Sources</h4>
+            <ul class="space-y-2">
+              <li class="text-gray-400 text-sm">Simulated Vehicle Pricing</li>
+              <li class="text-gray-400 text-sm">Live NHTSA Specifications</li>
+              <li class="text-gray-400 text-sm">Brave Search Web Results[citation:10]</li>
+              <li class="text-gray-400 text-sm">Market Analytics</li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-bold text-white mb-4">API Status</h4>
+            <div class="space-y-2">
+              <div class="flex items-center">
+                <div class="w-2 h-2 bg-green-500 rounded-full mr-2 animate-pulse"></div>
+                <span class="text-green-400 text-sm">NHTSA API Operational</span>
+              </div>
+              <div class="flex items-center">
+                <div class="w-2 h-2 bg-orange-500 rounded-full mr-2 animate-pulse"></div>
+                <span class="text-orange-400 text-sm">Brave Search API Ready</span>
+              </div>
+              <div class="text-gray-400 text-sm" id="apiUpdateTime">Last updated: -</div>
+            </div>
+          </div>
+        </div>
+        <div class="text-center border-t border-gray-800 pt-6">
+          <p class="text-gray-500 text-sm">© 2024 Velocity Motors. All rights reserved. | Powered by NHTSA API & Brave Search API | <span id="apiVersion">v3.0</span></p>
+          <p class="text-gray-600 text-xs mt-2">Data is fetched from multiple APIs. NHTSA provides vehicle specifications. Brave Search provides web results for reviews and news[citation:10]. Prices and specifications are simulated for demonstration purposes.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JavaScript Section -->
+    <script>
+      // Configuration - UPDATED WITH BRAVE SEARCH API
+      const CONFIG = {
+        NHTSA_BASE_URL: 'https://vpic.nhtsa.dot.gov/api/vehicles/GetAllMakes?format=json',
+        BRAVE_SEARCH_API_KEY: 'YOUR_BRAVE_API_KEY_HERE', // Replace with your actual API key
+        BRAVE_SEARCH_URL: 'https://api.search.brave.com/res/v1/web/search',
+        CACHE_DURATION: 5 * 60 * 1000, // 5 minutes cache
+        RESULTS_PER_PAGE: 12,
+        WEB_SEARCH_RESULTS_PER_PAGE: 5
+      };
+
+      // Global State
+      let state = {
+        vehicles: [],
+        filteredVehicles: [],
+        searchResults: [],
+        currentPage: 1,
+        totalPages: 1,
+        viewMode: 'grid',
+        filters: {
+          minPrice: null,
+          maxPrice: null,
+          vehicleType: '',
+          minYear: 2018,
+          maxYear: 2024
+        },
+        apiStats: {
+          calls: 0,
+          success: 0,
+          errors: 0,
+          totalData: 0,
+          responseTimes: []
+        },
+        webSearchResults: [],
+        chartInstances: {},
+        lastUpdated: null
+      };
+
+      // Initialize Application
+      document.addEventListener('DOMContentLoaded', async () => {
+        console.log('Velocity Motors Advanced v3.0 - Initializing...');
+        showNotification('Welcome to Velocity Motors Advanced v3.0! Now with Brave Search API integration.', 'info');
+        
+        // Load initial data
+        await initializeData();
+        
+        // Setup event listeners
+        setupEventListeners();
+        
+        // Update stats
+        updateStats();
+        
+        // Show API status
+        updateLastUpdated();
+        
+        // Show initial vehicle collection
+        displayAllVehicles();
+        
+        // Initialize charts for analytics
+        initCharts();
+      });
+
+      // Complete Vehicle Database
+      const richVehicleData = [
+        // Porsche vehicles
+        { id: 'porsche-911-gt3-rs', make: 'Porsche', model: '911 GT3 RS', year: 2023, price: 223800, class: 'Sports Car', description: 'Track-focused sports car with motorsport DNA.', image_url: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80', features: ['Carbon Fiber Body', 'Active Aero', 'Race Suspension', 'Ceramic Brakes'], engine: '4.0L Flat-6', acceleration: '0-60: 3.0s', top_speed: '193 mph', transmission: 'PDK Automatic', cylinders: 6, drive: 'RWD', fuel_type: 'Gasoline', city_mpg: 15, highway_mpg: 20, horsepower: 518, torque: 346 },
+        { id: 'porsche-taycan-turbo', make: 'Porsche', model: 'Taycan Turbo', year: 2023, price: 185000, class: 'Electric', description: 'All-electric performance with Porsche DNA.', image_url: 'https://images.unsplash.com/photo-1593941707882-a5bba5331f5d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80', features: ['800V Architecture', 'Porsche Torque Vectoring', 'Adaptive Air Suspension'], engine: 'Dual Electric Motors', acceleration: '0-60: 2.6s', top_speed: '161 mph', range: '212 miles', transmission: 'Automatic', cylinders: 0, drive: 'AWD', fuel_type: 'Electric', city_mpg: 0, highway_mpg: 0, horsepower: 670, torque: 626 },
+        
+        // BMW vehicles
+        { id: 'bmw-m8-competition', make: 'BMW', model: 'M8 Competition', year: 2023, price: 130000, class: 'Sports Car', description: 'The ultimate expression of BMW performance.', image_url: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80', features: ['M xDrive', 'Carbon Fiber Roof', 'M Sport Exhaust', 'Laser Headlights'], engine: '4.4L Twin-Turbo V8', acceleration: '0-60: 3.0s', top_speed: '190 mph', transmission: '8-Speed Automatic', cylinders: 8, drive: 'AWD', fuel_type: 'Gasoline', city_mpg: 15, highway_mpg: 21, horsepower: 617, torque: 553 },
+        
+        // Ferrari vehicles
+        { id: 'ferrari-sf90-stradale', make: 'Ferrari', model: 'SF90 Stradale', year: 2023, price: 625000, class: 'Supercar', description: 'Plug-in hybrid supercar with cutting-edge performance.', image_url: 'https://images.unsplash.com/photo-1583121274602-3e2820c69888?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80', features: ['Plug-in Hybrid', 'E-Drive Mode', 'Carbon Fiber Chassis', 'F1 Technology'], engine: '4.0L Twin-Turbo V8 + 3 Electric Motors', acceleration: '0-60: 2.5s', top_speed: '211 mph', transmission: '8-Speed Automatic', cylinders: 8, drive: 'AWD', fuel_type: 'Hybrid', city_mpg: 18, highway_mpg: 22, horsepower: 986, torque: 590 },
+        
+        // Mercedes vehicles
+        { id: 'mercedes-amg-gt', make: 'Mercedes-Benz', model: 'AMG GT', year: 2023, price: 115000, class: 'Sports Car', description: 'Front-mid-engine sports car with racing pedigree.', image_url: 'https://images.unsplash.com/photo-1563720223485-8d84d8e9b9c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80', features: ['AMG SPEEDSHIFT', 'Active Aerodynamics', 'AMG Ride Control'], engine: '4.0L Twin-Turbo V8', acceleration: '0-60: 3.7s', top_speed: '194 mph', transmission: '7-Speed Automatic', cylinders: 8, drive: 'RWD', fuel_type: 'Gasoline', city_mpg: 16, highway_mpg: 22, horsepower: 523, torque: 494 },
+        
+        // Lamborghini vehicles
+        { id: 'lamborghini-aventador-svj', make: 'Lamborghini', model: 'Aventador SVJ', year: 2023, price: 517770, class: 'Supercar', description: 'The pinnacle of power and precision in motion.', image_url: 'https://images.unsplash.com/photo-1621394400081-5c91c6c91c6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80', features: ['ALA 2.0 Aerodynamics', 'Carbon Fiber Monocoque', 'Pushrod Suspension'], engine: '6.5L V12', acceleration: '0-60: 2.8s', top_speed: '217 mph', transmission: '7-Speed Automatic', cylinders: 12, drive: 'AWD', fuel_type: 'Gasoline', city_mpg: 9, highway_mpg: 15, horsepower: 759, torque: 531 },
+        
+        // Toyota vehicles
+        { id: 'toyota-camry-2023', make: 'Toyota', model: 'Camry XSE', year: 2023, price: 32500, class: 'Sedan', description: 'Reliable mid-size sedan with modern features.', image_url: 'https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80', features: ['Apple CarPlay', 'Safety Sense', 'LED Headlights', 'Dual Zone Climate'], engine: '2.5L I4', acceleration: '0-60: 7.8s', top_speed: '115 mph', transmission: '8-Speed Automatic', cylinders: 4, drive: 'FWD', fuel_type: 'Gasoline', city_mpg: 28, highway_mpg: 39, horsepower: 203, torque: 184 },
+        
+        // Tesla vehicles
+        { id: 'tesla-model-3-2023', make: 'Tesla', model: 'Model 3 Performance', year: 2023, price: 53990, class: 'Electric', description: 'High-performance electric sedan.', image_url: 'https://images.unsplash.com/photo-1560958089-b8a1929cea89?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80', features: ['Autopilot', 'Glass Roof', 'Premium Audio', 'Over-the-air Updates'], engine: 'Dual Motor', acceleration: '0-60: 3.1s', top_speed: '162 mph', range: '315 miles', transmission: 'Automatic', cylinders: 0, drive: 'AWD', fuel_type: 'Electric', city_mpg: 0, highway_mpg: 0, horsepower: 450, torque: 471 },
+        
+        // Ford vehicles
+        { id: 'ford-mustang-2023', make: 'Ford', model: 'Mustang GT', year: 2023, price: 42000, class: 'Sports Car', description: 'American muscle car icon.', image_url: 'https://images.unsplash.com/photo-1580273916550-e323be2ae537?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80', features: ['Active Exhaust', 'Performance Pack', 'Recaro Seats', 'MagneRide'], engine: '5.0L V8', acceleration: '0-60: 4.2s', top_speed: '155 mph', transmission: '10-Speed Automatic', cylinders: 8, drive: 'RWD', fuel_type: 'Gasoline', city_mpg: 15, highway_mpg: 24, horsepower: 450, torque: 410 },
+        
+        // Honda vehicles
+        { id: 'honda-civic-2023', make: 'Honda', model: 'Civic Type R', year: 2023, price: 43995, class: 'Sports Car', description: 'Track-focused hot hatch.', image_url: 'https://images.unsplash.com/photo-1550355291-bbee04a92027?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80', features: ['Limited Slip Diff', 'Adaptive Suspension', 'Brembo Brakes', 'Alcantara Interior'], engine: '2.0L Turbo I4', acceleration: '0-60: 5.0s', top_speed: '169 mph', transmission: '6-Speed Manual', cylinders: 4, drive: 'FWD', fuel_type: 'Gasoline', city_mpg: 22, highway_mpg: 28, horsepower: 315, torque: 310 },
+        
+        // Ducati bikes
+        { id: 'ducati-panigale-v4-r', make: 'Ducati', model: 'Panigale V4 R', year: 2023, price: 40000, class: 'Sport Bike', description: 'Race-bred engineering meets street-legal performance.', image_url: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80', features: ['Desmodromic Valves', 'Quick Shifter', 'Öhlins Suspension', 'Brembo Brakes'], engine: '998cc V4', acceleration: '0-60: 2.9s', top_speed: '186 mph', transmission: 'Manual', cylinders: 4, drive: 'RWD', fuel_type: 'Gasoline', city_mpg: 30, highway_mpg: 45, horsepower: 240, torque: 112 },
+        
+        // Additional vehicles for variety
+        { id: 'audi-r8-2023', make: 'Audi', model: 'R8 V10 Performance', year: 2023, price: 208000, class: 'Supercar', description: 'German engineering meets supercar performance.', image_url: 'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80', features: ['Quattro AWD', 'Carbon Ceramic Brakes', 'Magnetic Ride', 'Virtual Cockpit'], engine: '5.2L V10', acceleration: '0-60: 3.1s', top_speed: '205 mph', transmission: '7-Speed Automatic', cylinders: 10, drive: 'AWD', fuel_type: 'Gasoline', city_mpg: 14, highway_mpg: 22, horsepower: 602, torque: 413 },
+        
+        { id: 'mclaren-720s-2023', make: 'McLaren', model: '720S', year: 2023, price: 299000, class: 'Supercar', description: 'Lightweight supercar with incredible performance.', image_url: 'https://images.unsplash.com/photo-1580273916550-e323be2ae537?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80', features: ['Carbon Fiber Monocage', 'Proactive Chassis Control', 'Active Aero'], engine: '4.0L Twin-Turbo V8', acceleration: '0-60: 2.7s', top_speed: '212 mph', transmission: '7-Speed Automatic', cylinders: 8, drive: 'RWD', fuel_type: 'Gasoline', city_mpg: 15, highway_mpg: 22, horsepower: 710, torque: 568 }
+      ];
+
+      // Fetch Data from NHTSA API
+      async function fetchMakesFromNHTSA() {
+        state.apiStats.calls++;
+        const startTime = performance.now();
+        
+        try {
+          const response = await fetch(CONFIG.NHTSA_BASE_URL);
+          if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+          
+          const data = await response.json();
+          const responseTime = performance.now() - startTime;
+          state.apiStats.responseTimes.push(responseTime);
+          state.apiStats.success++;
+          state.apiStats.totalData += data.Count * 50; // Estimate data size
+          
+          // The NHTSA API provides basic Make data, which we can use to verify API connection.
+          return data.Results.map(item => item.MakeName);
+          
+        } catch (error) {
+          state.apiStats.errors++;
+          console.error('NHTSA API Error:', error);
+          showNotification('NHTSA API failed to load. Using cached rich demo data.', 'error');
+          return []; // Return empty array on failure
+        } finally {
+          updateAPIStats();
+        }
+      }
+
+      // Fetch Web Search Results from Brave Search API
+      async function fetchWebSearchResults(query) {
+        state.apiStats.calls++;
+        const startTime = performance.now();
+        
+        try {
+          // Check if API key is set
+          if (CONFIG.BRAVE_SEARCH_API_KEY === 'YOUR_BRAVE_API_KEY_HERE') {
+            throw new Error('Please set your Brave Search API key in the CONFIG object');
+          }
+          
+          // Construct the search query for vehicles
+          const searchQuery = `${query} vehicle review news specifications`;
+          
+          const response = await fetch(
+            `${CONFIG.BRAVE_SEARCH_URL}?q=${encodeURIComponent(searchQuery)}&count=${CONFIG.WEB_SEARCH_RESULTS_PER_PAGE}`,
+            {
+              headers: {
+                'Accept': 'application/json',
+                'X-Subscription-Token': CONFIG.BRAVE_SEARCH_API_KEY
+              }
+            }
+          );
+          
+          if (!response.ok) throw new Error(`Brave Search API error! status: ${response.status}`);
+          
+          const data = await response.json();
+          const responseTime = performance.now() - startTime;
+          state.apiStats.responseTimes.push(responseTime);
+          state.apiStats.success++;
+          state.apiStats.totalData += JSON.stringify(data).length;
+          
+          // Extract web results from Brave API response[citation:10]
+          if (data.web && data.web.results) {
+            return data.web.results.map(result => ({
+              title: result.title,
+              url: result.url,
+              description: result.description,
+              profile: result.profile?.name || 'Unknown source'
+            }));
+          }
+          
+          return [];
+          
+        } catch (error) {
+          state.apiStats.errors++;
+          console.error('Brave Search API Error:', error);
+          
+          // Fallback to mock data if API fails or key not set
+          if (error.message.includes('API key')) {
+            showNotification('Brave Search API key not configured. Using demo data.', 'warning');
+          } else {
+            showNotification('Brave Search API failed. Using demo data.', 'error');
+          }
+          
+          // Return mock data for demonstration
+          return generateMockWebResults(query);
+        } finally {
+          updateAPIStats();
+        }
+      }
+
+      // Generate mock web results for demonstration
+      function generateMockWebResults(query) {
+        const mockSources = ['Car and Driver', 'Motor Trend', 'Edmunds', 'Autoblog', 'Top Gear'];
+        const mockTitles = [
+          `2024 ${query} Review: Performance and Specifications`,
+          `Latest News About ${query} Models`,
+          `${query} Buyer's Guide and Price Analysis`,
+          `Expert Reviews of ${query} Features`,
+          `Comparison: ${query} vs Competitors`
+        ];
+        
+        return mockTitles.map((title, index) => ({
+          title: title,
+          url: `https://example.com/${query.toLowerCase().replace(/\s+/g, '-')}-review-${index + 1}`,
+          description: `Find comprehensive information about ${query} including specifications, reviews, pricing, and latest news. This article covers everything you need to know before making a purchase decision.`,
+          profile: mockSources[index % mockSources.length]
+        }));
+      }
+
+      // Initialize Data - Now integrates NHTSA data with richVehicleData
+      async function initializeData() {
+        showLoading('Fetching specifications from NHTSA API...');
+        
+        const makesFromAPI = await fetchMakesFromNHTSA();
+        
+        // 1. Start with the rich demo data
+        let vehicles = [...richVehicleData];
+
+        if (makesFromAPI.length > 0) {
+            // 2. API call was successful
+            showNotification(`Successfully fetched ${makesFromAPI.length} makes from NHTSA API.`, 'success');
+
+            // 3. Optional: Add a simple data entry that is purely API-derived (no rich data)
+            // This demonstrates a blend of external data and rich demo data.
+            const apiOnlyVehicle = {
+                id: 'nhtsa-sample-001',
+                make: 'NHTSA Demo Make',
+                model: 'Compliance Model',
+                year: new Date().getFullYear(),
+                price: 15000 + Math.floor(Math.random() * 50000), // Simulated
+                class: 'Sedan',
+                description: `This vehicle's data is verified by the NHTSA API make list.`,
+                image_url: 'https://images.unsplash.com/photo-1549392237-25e4f208c02c?auto=format&fit=crop&w=1000&q=80',
+                engine: 'API Verified',
+                acceleration: 'N/A',
+                top_speed: 'N/A',
+                transmission: 'N/A',
+                cylinders: 4,
+                drive: 'N/A',
+                fuel_type: 'N/A',
+                city_mpg: 25,
+                highway_mpg: 35,
+                horsepower: 180,
+                torque: 200,
+            };
+            vehicles.push(apiOnlyVehicle);
+        } else {
+            // 4. API call failed, using only the rich demo data.
+            showNotification('Using full rich demo data as primary source.', 'info');
+        }
+
+        // Finalize state
+        state.vehicles = vehicles;
+        state.filteredVehicles = [...state.vehicles];
+        updateVehicleCount();
+        updateStats();
+        hideLoading();
+      }
+
+      // Setup Event Listeners
+      function setupEventListeners() {
+        const searchInput = document.getElementById('searchInput');
+        const searchButton = document.getElementById('searchButton');
+        const webSearchInput = document.getElementById('webSearchInput');
+        
+        // Search with debouncing
+        let searchTimeout;
+        searchInput.addEventListener('input', () => {
+          clearTimeout(searchTimeout);
+          searchTimeout = setTimeout(() => {
+            if (searchInput.value.length > 2) {
+              showSearchSuggestions(searchInput.value);
+            } else {
+              hideSearchSuggestions();
+            }
+          }, 300);
+        });
+        
+        searchButton.addEventListener('click', performSearch);
+        searchInput.addEventListener('keypress', (e) => {
+          if (e.key === 'Enter') performSearch();
+        });
+        
+        // Web search enter key support
+        webSearchInput?.addEventListener('keypress', (e) => {
+          if (e.key === 'Enter') performWebSearch();
+        });
+        
+        // Voice search (if supported)
+        const voiceButton = document.getElementById('voiceSearchButton');
+        if ('webkitSpeechRecognition' in window) {
+          voiceButton.addEventListener('click', startVoiceSearch);
+        } else {
+          voiceButton.style.display = 'none';
+        }
+        
+        // Filter inputs
+        ['minPrice', 'maxPrice', 'vehicleType', 'minYear', 'maxYear'].forEach(id => {
+          document.getElementById(id).addEventListener('change', () => {
+            state.filters[id] = document.getElementById(id).value;
+          });
+        });
+        
+        // Parallax effect on scroll
+        window.addEventListener('scroll', handleParallax);
+      }
+
+      // Show All Vehicles
+      function displayAllVehicles() {
+        state.searchResults = [...state.vehicles];
+        state.currentPage = 1;
+        state.totalPages = Math.ceil(state.searchResults.length / CONFIG.RESULTS_PER_PAGE);
+        
+        // Update UI
+        document.getElementById('resultsInfo').textContent = 
+          `Showing ${state.searchResults.length} vehicles in our collection`;
+        document.getElementById('resultCount').textContent = state.searchResults.length;
+        
+        // Show pagination if needed
+        const pagination = document.getElementById('pagination');
+        if (state.totalPages > 1) {
+          pagination.classList.remove('hidden');
+          updatePaginationInfo();
+        } else {
+          pagination.classList.add('hidden');
+        }
+        
+        // Render vehicles
+        renderResultsPage();
+      }
+
+      // Show Search Suggestions
+      function showSearchSuggestions(query) {
+        const suggestions = getSearchSuggestions(query);
+        const suggestionsList = document.getElementById('suggestionsList');
+        const suggestionsContainer = document.getElementById('searchSuggestions');
+        
+        if (suggestions.length === 0) {
+          suggestionsContainer.classList.add('hidden');
+          return;
+        }
+        
+        suggestionsList.innerHTML = suggestions.map(suggestion => `
+          <div class="px-3 py-2 hover:bg-gray-700 cursor-pointer rounded text-sm" onclick="selectSuggestion('${suggestion}')">
+            <i class="fas fa-search mr-2 text-gray-400"></i>${suggestion}
+          </div>
+        `).join('');
+        
+        suggestionsContainer.classList.remove('hidden');
+      }
+
+      function hideSearchSuggestions() {
+        document.getElementById('searchSuggestions').classList.add('hidden');
+      }
+
+      function selectSuggestion(suggestion) {
+        document.getElementById('searchInput').value = suggestion;
+        hideSearchSuggestions();
+        performSearch();
+      }
+
+      function getSearchSuggestions(query) {
+        const makes = [...new Set(state.vehicles.map(v => v.make))];
+        const models = [...new Set(state.vehicles.map(v => v.model))];
+        const types = [...new Set(state.vehicles.map(v => v.class))];
+        
+        const allTerms = [...makes, ...models, ...types];
+        const lowerQuery = query.toLowerCase();
+        
+        return allTerms.filter(term => 
+          term.toLowerCase().includes(lowerQuery)
+        ).slice(0, 5);
+      }
+
+      // Perform Search
+      async function performSearch() {
+        const query = document.getElementById('searchInput').value.trim();
+        
+        if (!query) {
+          showNotification('Please enter a search term', 'warning');
+          return;
+        }
+        
+        showLoading(`Searching local data for "${query}"...`);
+        hideSearchSuggestions();
+        
+        // Update API stats - Only incrementing calls here, but simulating delay
+        state.apiStats.calls++;
+        const startTime = performance.now();
+        
+        try {
+          // Filter vehicles based on query
+          const results = searchVehicles(query);
+          
+          // Simulate search delay (API-like behavior)
+          await new Promise(resolve => setTimeout(resolve, 500));
+          
+          // Update response time
+          const responseTime = performance.now() - startTime;
+          state.apiStats.responseTimes.push(responseTime);
+          state.apiStats.success++;
+          
+          // Display results
+          displaySearchResults(results, query);
+          
+          showNotification(`Found ${results.length} vehicles matching "${query}"`, 'success');
+        } catch (error) {
+          state.apiStats.errors++;
+          showNotification('Search failed. Please try again.', 'error');
+          console.error('Search error:', error);
+        } finally {
+          hideLoading();
+          updateAPIStats();
+        }
+      }
+
+      // Search by brand
+      function searchBrand(brand) {
+        document.getElementById('searchInput').value = brand;
+        performSearch();
+      }
+
+      function searchVehicles(query) {
+        const lowerQuery = query.toLowerCase();
+        
+        return state.vehicles.filter(vehicle => 
+          vehicle.make.toLowerCase().includes(lowerQuery) ||
+          vehicle.model.toLowerCase().includes(lowerQuery) ||
+          vehicle.class.toLowerCase().includes(lowerQuery) ||
+          vehicle.description.toLowerCase().includes(lowerQuery) ||
+          vehicle.engine?.toLowerCase().includes(lowerQuery) ||
+          vehicle.features?.some(feature => feature.toLowerCase().includes(lowerQuery))
+        );
+      }
+
+      // Display Search Results
+      function displaySearchResults(vehicles, query) {
+        state.searchResults = vehicles;
+        state.currentPage = 1;
+        state.totalPages = Math.ceil(vehicles.length / CONFIG.RESULTS_PER_PAGE);
+        
+        // Update UI
+        document.getElementById('resultsInfo').textContent = 
+          `Found ${vehicles.length} results for "${query}"`;
+        document.getElementById('resultCount').textContent = vehicles.length;
+        
+        // Show/hide pagination
+        const pagination = document.getElementById('pagination');
+        if (state.totalPages > 1) {
+          pagination.classList.remove('hidden');
+          updatePaginationInfo();
+        } else {
+          pagination.classList.add('hidden');
+        }
+        
+        // Show results section (make sure it's visible)
+        document.getElementById('searchResults').style.display = 'block';
+        
+        // Render current page
+        renderResultsPage();
+        
+        // Scroll to results
+        document.getElementById('searchResults').scrollIntoView({ behavior: 'smooth' });
+      }
+
+      // Render Current Results Page
+      function renderResultsPage() {
+        const container = document.getElementById('resultsContainer');
+        const startIdx = (state.currentPage - 1) * CONFIG.RESULTS_PER_PAGE;
+        const endIdx = startIdx + CONFIG.RESULTS_PER_PAGE;
+        const pageVehicles = state.searchResults.slice(startIdx, endIdx);
+        
+        if (pageVehicles.length === 0) {
+          container.innerHTML = `
+            <div class="col-span-full text-center py-12">
+              <i class="fas fa-car text-gray-600 text-5xl mb-4"></i>
+              <h3 class="text-xl font-bold text-white mb-2">No vehicles found</h3>
+              <p class="text-gray-400 mb-4">Try adjusting your search criteria or filters</p>
+              <button onclick="displayAllVehicles()" class="bg-blue-600 hover:bg-blue-700 px-6 py-2 rounded-full font-semibold">
+                View All Vehicles
+              </button>
+            </div>
+          `;
+          return;
+        }
+        
+        container.innerHTML = pageVehicles.map(vehicle => createVehicleCard(vehicle)).join('');
+        
+        updatePaginationInfo();
+      }
+
+      // Create Vehicle Card
+      function createVehicleCard(vehicle) {
+        const isElectric = vehicle.fuel_type === 'Electric';
+        const isHybrid = vehicle.fuel_type === 'Hybrid';
+        const isBike = vehicle.class.includes('Bike');
+        
+        return `
+          <div class="bg-gradient-to-b from-gray-900 to-black rounded-2xl overflow-hidden border border-gray-800 hover:border-blue-500 transition-all duration-300 transform hover:scale-105 group relative">
+            <div class="relative">
+              <img 
+                src="${vehicle.image_url}" 
+                class="w-full h-48 object-cover bg-gray-800 group-hover:scale-110 transition-transform duration-500" 
+                alt="${vehicle.make} ${vehicle.model}"
+                loading="lazy"
+                onerror="this.src='https://images.unsplash.com/photo-1593941707882-a5bba5331f5d?auto=format&fit=crop&w=1000&q=80'"
+              >
+              <div class="absolute top-2 right-2 bg-blue-600 text-white text-xs px-2 py-1 rounded-full">
+                ${vehicle.year}
+              </div>
+              <div class="absolute bottom-2 left-2 bg-black/70 text-white text-xs px-2 py-1 rounded">
+                ${vehicle.class}
+              </div>
+              ${isElectric ? `
+                <div class="absolute bottom-2 right-2 bg-green-600 text-white text-xs px-2 py-1 rounded">
+                  <i class="fas fa-bolt"></i> Electric
+                </div>
+              ` : ''}
+              ${isHybrid ? `
+                <div class="absolute bottom-2 right-2 bg-yellow-600 text-white text-xs px-2 py-1 rounded">
+                  <i class="fas fa-leaf"></i> Hybrid
+                </div>
+              ` : ''}
+            </div>
+            <div class="p-4 md:p-5">
+              <div class="flex justify-between items-start mb-2">
+                <h3 class="font-semibold text-lg truncate">${vehicle.make} ${vehicle.model}</h3>
+                <button onclick="toggleFavorite('${vehicle.id}')" class="text-gray-400 hover:text-red-500">
+                  <i class="far fa-heart"></i>
+                </button>
+              </div>
+              <p class="text-blue-400 text-lg font-bold mb-2">$${vehicle.price.toLocaleString()}</p>
+              <p class="text-gray-400 text-sm mb-3 line-clamp-2">${vehicle.description}</p>
+              
+              <div class="grid grid-cols-2 gap-2 text-xs text-gray-400 mb-4">
+                <div class="flex items-center">
+                  <i class="fas fa-tachometer-alt mr-1 text-blue-400"></i>
+                  <span>${vehicle.acceleration || 'N/A'}</span>
+                </div>
+                <div class="flex items-center">
+                  <i class="fas fa-horse mr-1 text-green-400"></i>
+                  <span>${vehicle.horsepower || 'N/A'} HP</span>
+                </div>
+                ${!isBike ? `
+                <div class="flex items-center">
+                  <i class="fas fa-gas-pump mr-1 text-yellow-400"></i>
+                  <span>${vehicle.city_mpg}/${vehicle.highway_mpg} MPG</span>
+                </div>
+                ` : `
+                <div class="flex items-center">
+                  <i class="fas fa-gas-pump mr-1 text-yellow-400"></i>
+                  <span>${vehicle.city_mpg} MPG</span>
+                </div>
+                `}
+                <div class="flex items-center">
+                  <i class="fas fa-cogs mr-1 text-purple-400"></i>
+                  <span>${vehicle.transmission}</span>
+                </div>
+              </div>
+              
+              <div class="flex space-x-2">
+                <button onclick="showVehicleDetails('${vehicle.id}')" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg text-sm font-semibold transition-all duration-300">
+                  <i class="fas fa-info-circle mr-1"></i>Details
+                </button>
+                <button onclick="addToCompare('${vehicle.id}')" class="bg-gray-800 hover:bg-gray-700 text-white p-2 rounded-lg text-sm">
+                  <i class="fas fa-chart-bar"></i>
+                </button>
+                <button onclick="searchWebForVehicle('${vehicle.make}', '${vehicle.model}')" class="bg-orange-600 hover:bg-orange-700 text-white p-2 rounded-lg text-sm" title="Search web for info">
+                  <i class="fas fa-globe"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Show Vehicle Details Modal
+      function showVehicleDetails(vehicleId) {
+        const vehicle = state.vehicles.find(v => v.id === vehicleId);
+        if (!vehicle) return;
+        
+        document.getElementById('modalTitle').textContent = `${vehicle.make} ${vehicle.model}`;
+        
+        document.getElementById('modalContent').innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div>
+              <img src="${vehicle.image_url}" class="w-full h-64 object-cover rounded-lg mb-4" alt="${vehicle.make} ${vehicle.model}">
+              <p class="text-gray-300">${vehicle.description}</p>
+              <div class="mt-4">
+                <button onclick="searchWebForVehicle('${vehicle.make}', '${vehicle.model}')" class="bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 rounded-lg text-sm font-semibold">
+                  <i class="fas fa-search mr-2"></i>Search Web for Reviews & News
+                </button>
+              </div>
+            </div>
+            <div class="space-y-4">
+              <div class="bg-gray-800 p-4 rounded-lg">
+                <h4 class="font-bold text-lg text-blue-400 mb-2">Price: $${vehicle.price.toLocaleString()}</h4>
+                <div class="grid grid-cols-2 gap-4 text-sm">
+                  <div>
+                    <span class="text-gray-400">Year:</span>
+                    <span class="text-white ml-2">${vehicle.year}</span>
+                  </div>
+                  <div>
+                    <span class="text-gray-400">Class:</span>
+                    <span class="text-white ml-2">${vehicle.class}</span>
+                  </div>
+                  <div>
+                    <span class="text-gray-400">Transmission:</span>
+                    <span class="text-white ml-2">${vehicle.transmission}</span>
+                  </div>
+                  <div>
+                    <span class="text-gray-400">Drive:</span>
+                    <span class="text-white ml-2">${vehicle.drive}</span>
+                  </div>
+                  <div>
+                    <span class="text-gray-400">Engine:</span>
+                    <span class="text-white ml-2">${vehicle.engine || `${vehicle.cylinders} Cylinder`}</span>
+                  </div>
+                  <div>
+                    <span class="text-gray-400">Fuel Type:</span>
+                    <span class="text-white ml-2">${vehicle.fuel_type}</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="bg-gray-800 p-4 rounded-lg">
+                <h4 class="font-bold text-lg text-green-400 mb-2">Performance</h4>
+                <div class="grid grid-cols-2 gap-4 text-sm">
+                  <div>
+                    <span class="text-gray-400">Horsepower:</span>
+                    <span class="text-white ml-2">${vehicle.horsepower || 'N/A'}</span>
+                  </div>
+                  <div>
+                    <span class="text-gray-400">Torque:</span>
+                    <span class="text-white ml-2">${vehicle.torque || 'N/A'}</span>
+                  </div>
+                  <div>
+                    <span class="text-gray-400">0-60 mph:</span>
+                    <span class="text-white ml-2">${vehicle.acceleration || 'N/A'}</span>
+                  </div>
+                  <div>
+                    <span class="text-gray-400">Top Speed:</span>
+                    <span class="text-white ml-2">${vehicle.top_speed || 'N/A'}</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="bg-gray-800 p-4 rounded-lg">
+                <h4 class="font-bold text-lg text-yellow-400 mb-2">Fuel Economy</h4>
+                <div class="grid grid-cols-2 gap-4 text-sm">
+                  <div>
+                    <span class="text-gray-400">City MPG:</span>
+                    <span class="text-white ml-2">${vehicle.city_mpg}</span>
+                  </div>
+                  <div>
+                    <span class="text-gray-400">Highway MPG:</span>
+                    <span class="text-white ml-2">${vehicle.highway_mpg}</span>
+                  </div>
+                </div>
+              </div>
+              
+              ${vehicle.features ? `
+                <div class="bg-gray-800 p-4 rounded-lg">
+                  <h4 class="font-bold text-lg text-purple-400 mb-2">Key Features</h4>
+                  <div class="flex flex-wrap gap-2">
+                    ${vehicle.features.map(feature => `
+                      <span class="bg-gray-700 text-gray-300 px-3 py-1 rounded-full text-xs">${feature}</span>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+        
+        document.getElementById('vehicleModal').classList.remove('hidden');
+      }
+
+      function closeModal() {
+        document.getElementById('vehicleModal').classList.add('hidden');
+      }
+
+      // Toggle Filter Panel
+      function toggleFilterPanel() {
+        const panel = document.getElementById('filterPanel');
+        panel.classList.toggle('translate-x-full');
+      }
+
+      // Apply Filters to All Vehicles
+      function applyFiltersToAll() {
+        state.filters.minPrice = document.getElementById('minPrice').value || null;
+        state.filters.maxPrice = document.getElementById('maxPrice').value || null;
+        state.filters.vehicleType = document.getElementById('vehicleType').value || '';
+        state.filters.minYear = parseInt(document.getElementById('minYear').value) || 2018;
+        state.filters.maxYear = parseInt(document.getElementById('maxYear').value) || 2024;
+        
+        const filtered = state.vehicles.filter(vehicle => {
+          let pass = true;
+          
+          if (state.filters.minPrice && vehicle.price < state.filters.minPrice) pass = false;
+          if (state.filters.maxPrice && vehicle.price > state.filters.maxPrice) pass = false;
+          if (state.filters.vehicleType && vehicle.class !== state.filters.vehicleType) pass = false;
+          if (vehicle.year < state.filters.minYear || vehicle.year > state.filters.maxYear) pass = false;
+          
+          return pass;
+        });
+        
+        // Show filtered results
+        displaySearchResults(filtered, 'filtered results');
+        showNotification(`Found ${filtered.length} vehicles matching your filters`, 'success');
+      }
+
+      function resetFilters() {
+        document.getElementById('minPrice').value = '';
+        document.getElementById('maxPrice').value = '';
+        document.getElementById('vehicleType').value = '';
+        document.getElementById('minYear').value = 2018;
+        document.getElementById('maxYear').value = 2024;
+        
+        state.filters = {
+          minPrice: null,
+          maxPrice: null,
+          vehicleType: '',
+          minYear: 2018,
+          maxYear: 2024
+        };
+        
+        displayAllVehicles();
+        showNotification('Filters reset', 'info');
+      }
+
+      // Pagination Functions
+      function nextPage() {
+        if (state.currentPage < state.totalPages) {
+          state.currentPage++;
+          renderResultsPage();
+        }
+      }
+
+      function prevPage() {
+        if (state.currentPage > 1) {
+          state.currentPage--;
+          renderResultsPage();
+        }
+      }
+
+      function updatePaginationInfo() {
+        document.getElementById('pageInfo').textContent = 
+          `Page ${state.currentPage} of ${state.totalPages}`;
+      }
+
+      // Toggle View Mode
+      function toggleViewMode() {
+        const button = document.getElementById('viewToggle');
+        const container = document.getElementById('resultsContainer');
+
+        if (state.viewMode === 'grid') {
+          state.viewMode = 'list';
+          button.innerHTML = '<i class="fas fa-list"></i> List View';
+          container.className = 'grid grid-cols-1 gap-6 md:gap-8';
+        } else {
+          state.viewMode = 'grid';
+          button.innerHTML = '<i class="fas fa-th-large"></i> Grid View';
+          container.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8';
+        }
+        renderResultsPage();
+      }
+
+      // Sort Results
+      function sortResults() {
+        const sortBy = document.getElementById('sortBy').value;
+        
+        switch(sortBy) {
+          case 'price_low':
+            state.searchResults.sort((a, b) => a.price - b.price);
+            break;
+          case 'price_high':
+            state.searchResults.sort((a, b) => b.price - a.price);
+            break;
+          case 'year_new':
+            state.searchResults.sort((a, b) => b.year - a.year);
+            break;
+          case 'year_old':
+            state.searchResults.sort((a, b) => a.year - b.year);
+            break;
+          case 'make':
+            state.searchResults.sort((a, b) => a.make.localeCompare(b.make));
+            break;
+          default:
+            // Keep current order
+            break;
+        }
+        
+        state.currentPage = 1;
+        renderResultsPage();
+      }
+
+      // Export Results
+      function exportResults() {
+        const dataStr = JSON.stringify(state.searchResults, null, 2);
+        const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+        const exportFileDefaultName = `velocity-vehicles-${new Date().toISOString().split('T')[0]}.json`;
+        
+        const linkElement = document.createElement('a');
+        linkElement.setAttribute('href', dataUri);
+        linkElement.setAttribute('download', exportFileDefaultName);
+        linkElement.click();
+        
+        showNotification('Data exported successfully!', 'success');
+      }
+
+      // Refresh Vehicle Data
+      async function refreshVehicleData() {
+        await initializeData();
+        displayAllVehicles();
+        showNotification('Vehicle data refreshed with new API call', 'info');
+      }
+
+      // Voice Search
+      function startVoiceSearch() {
+        if (!('webkitSpeechRecognition' in window)) {
+          showNotification('Voice search not supported in your browser', 'warning');
+          return;
+        }
+        
+        const recognition = new webkitSpeechRecognition();
+        recognition.continuous = false;
+        recognition.interimResults = false;
+        
+        recognition.onstart = () => {
+          showNotification('Listening... Speak now', 'info');
+        };
+        
+        recognition.onresult = (event) => {
+          const transcript = event.results[0][0].transcript;
+          document.getElementById('searchInput').value = transcript;
+          performSearch();
+        };
+        
+        recognition.onerror = (event) => {
+          showNotification('Voice recognition error', 'error');
+        };
+        
+        recognition.start();
+      }
+
+      // Fetch Random Vehicle
+      function fetchRandomVehicle() {
+        if (state.vehicles.length === 0) return;
+        
+        const randomIndex = Math.floor(Math.random() * state.vehicles.length);
+        const randomVehicle = state.vehicles[randomIndex];
+        
+        showLoading('Fetching random vehicle...');
+        setTimeout(() => {
+          showVehicleDetails(randomVehicle.id);
+          hideLoading();
+          showNotification('Random vehicle loaded!', 'info');
+        }, 800);
+      }
+
+      // Show All Vehicles
+      function showAllVehicles() {
+        displayAllVehicles();
+      }
+
+      // Show Analytics
+      function showAnalytics() {
+        document.getElementById('analytics').scrollIntoView({ behavior: 'smooth' });
+      }
+
+      // Web Search Functions
+      function openWebSearchPanel() {
+        document.getElementById('webSearchPanel').classList.remove('hidden');
+        document.getElementById('webSearchPanel').scrollIntoView({ behavior: 'smooth' });
+      }
+
+      function closeWebSearchPanel() {
+        document.getElementById('webSearchPanel').classList.add('hidden');
+      }
+
+      async function performWebSearch() {
+        const query = document.getElementById('webSearchInput').value.trim();
+        
+        if (!query) {
+          showNotification('Please enter a search term for web search', 'warning');
+          return;
+        }
+        
+        showLoading(`Searching the web for "${query}"...`);
+        
+        try {
+          const results = await fetchWebSearchResults(query);
+          state.webSearchResults = results;
+          
+          displayWebSearchResults(results, query);
+          showNotification(`Found ${results.length} web results for "${query}"`, 'success');
+        } catch (error) {
+          showNotification('Web search failed. Please try again.', 'error');
+          console.error('Web search error:', error);
+        } finally {
+          hideLoading();
+        }
+      }
+
+      function displayWebSearchResults(results, query) {
+        const container = document.getElementById('webSearchResultsContainer');
+        
+        if (results.length === 0) {
+          container.innerHTML = `
+            <div class="text-center py-12">
+              <i class="fas fa-search text-gray-600 text-5xl mb-4"></i>
+              <h3 class="text-xl font-bold text-white mb-2">No web results found</h3>
+              <p class="text-gray-400 mb-4">Try a different search term</p>
+            </div>
+          `;
+          return;
+        }
+        
+        container.innerHTML = `
+          <div class="mb-4 text-sm text-gray-400">
+            <i class="fas fa-info-circle mr-2"></i>Showing ${results.length} results for "${query}" from Brave Search API
+          </div>
+          ${results.map(result => createWebSearchResultCard(result)).join('')}
+        `;
+      }
+
+      function createWebSearchResultCard(result) {
+        return `
+          <div class="bg-gray-900/50 backdrop-blur-sm rounded-xl p-5 border border-gray-800 hover:border-orange-500 transition-all duration-300">
+            <div class="flex justify-between items-start mb-2">
+              <h3 class="font-semibold text-lg text-white truncate">
+                <a href="${result.url}" target="_blank" class="hover:text-orange-400">
+                  ${result.title}
+                </a>
+              </h3>
+              <span class="text-xs bg-gray-800 text-gray-300 px-2 py-1 rounded">
+                ${result.profile}
+              </span>
+            </div>
+            <p class="text-gray-400 text-sm mb-3">${result.description}</p>
+            <div class="flex justify-between items-center text-xs text-gray-500">
+              <a href="${result.url}" target="_blank" class="text-orange-400 hover:text-orange-300">
+                <i class="fas fa-external-link-alt mr-1"></i>Visit Source
+              </a>
+              <span>Powered by Brave Search</span>
+            </div>
+          </div>
+        `;
+      }
+
+      function searchWebForVehicle(make, model) {
+        const query = `${make} ${model}`;
+        document.getElementById('webSearchInput').value = query;
+        openWebSearchPanel();
+        setTimeout(() => performWebSearch(), 500);
+      }
+
+      function searchWebForVehicles() {
+        const query = document.getElementById('searchInput').value.trim() || 'latest car reviews';
+        document.getElementById('webSearchInput').value = query;
+        openWebSearchPanel();
+        setTimeout(() => performWebSearch(), 500);
+      }
+
+      // Update Statistics
+      function updateStats() {
+        const cars = state.vehicles.filter(v => !v.class.includes('Bike')).length;
+        const bikes = state.vehicles.filter(v => v.class.includes('Bike')).length;
+        const avgPrice = state.vehicles.length > 0 
+          ? Math.round(state.vehicles.reduce((sum, v) => sum + v.price, 0) / state.vehicles.length)
+          : 0;
+        
+        document.getElementById('statsCars').textContent = cars;
+        document.getElementById('statsBikes').textContent = bikes;
+        document.getElementById('statsAvgPrice').textContent = `$${avgPrice.toLocaleString()}`;
+        document.getElementById('statsTotal').textContent = state.vehicles.length;
+        document.getElementById('vehicleCount').textContent = state.vehicles.length;
+        
+        // Update analytics if visible
+        updateAnalytics();
+      }
+
+      function updateVehicleCount() {
+        document.getElementById('vehicleCount').textContent = state.filteredVehicles.length;
+      }
+
+      // Update API Statistics
+      function updateAPIStats() {
+        const avgResponse = state.apiStats.responseTimes.length > 0
+          ? (state.apiStats.responseTimes.reduce((a, b) => a + b, 0) / state.apiStats.responseTimes.length / 1000).toFixed(2) + 's'
+          : '0s';
+        
+        const successRate = state.apiStats.calls > 0
+          ? Math.round((state.apiStats.success / state.apiStats.calls) * 100) + '%'
+          : '0%';
+        
+        document.getElementById('apiSuccessRate').textContent = successRate;
+        document.getElementById('apiResponseTime').textContent = avgResponse;
+        document.getElementById('apiCalls').textContent = state.apiStats.calls;
+        document.getElementById('apiDataSize').textContent = (state.apiStats.totalData / 1024).toFixed(1) + 'KB';
+      }
+
+      // Update Last Updated Time
+      function updateLastUpdated() {
+        const now = new Date();
+        state.lastUpdated = now;
+        document.getElementById('lastUpdated').textContent = now.toLocaleTimeString();
+        document.getElementById('apiUpdateTime').textContent = `Last updated: ${now.toLocaleTimeString()}`;
+      }
+
+      // Show/Hide Loading
+      function showLoading(message = 'Loading...') {
+        document.getElementById('loadingOverlay').classList.remove('hidden');
+        document.getElementById('loadingText').textContent = message;
+      }
+
+      function hideLoading() {
+        document.getElementById('loadingOverlay').classList.add('hidden');
+      }
+
+      // Show Notification
+      function showNotification(message, type = 'info') {
+        const notification = document.getElementById('notification');
+        const notificationText = document.getElementById('notificationText');
+        
+        notificationText.textContent = message;
+        
+        // Set color based on type
+        notification.className = 'fixed top-24 right-4 z-50 px-6 py-3 rounded-lg shadow-lg transition-all duration-300';
+        if (type === 'success') {
+          notification.classList.add('bg-green-600', 'text-white');
+        } else if (type === 'error') {
+          notification.classList.add('bg-red-600', 'text-white');
+        } else if (type === 'warning') {
+          notification.classList.add('bg-yellow-600', 'text-white');
+        } else {
+          notification.classList.add('bg-blue-600', 'text-white');
+        }
+        
+        notification.classList.remove('hidden');
+        
+        // Auto hide
+        setTimeout(() => {
+          notification.classList.add('hidden');
+        }, 3000);
+      }
+
+      // Handle Parallax Effect
+      function handleParallax() {
+        const scrolled = window.pageYOffset;
+        const parallax = document.querySelector('.parallax-bg');
+        if (parallax) {
+          parallax.style.transform = `translateY(${scrolled * 0.5}px)`;
+        }
+      }
+
+      // Toggle Favorite
+      function toggleFavorite(vehicleId) {
+        showNotification('Added to favorites', 'info');
+      }
+
+      // Add to Compare
+      function addToCompare(vehicleId) {
+        showNotification('Added to compare list', 'info');
+      }
+
+      // Initialize Analytics Charts
+      function initCharts() {
+        const priceCtx = document.getElementById('priceChart').getContext('2d');
+        const typeCtx = document.getElementById('typeChart').getContext('2d');
+        
+        // Destroy existing instances if they exist
+        if (state.chartInstances.priceChart) state.chartInstances.priceChart.destroy();
+        if (state.chartInstances.typeChart) state.chartInstances.typeChart.destroy();
+
+        // Price Distribution Chart
+        state.chartInstances.priceChart = new Chart(priceCtx, {
+          type: 'bar',
+          data: {
+            labels: ['<$50K', '$50K-$100K', '$100K-$200K', '$200K-$500K', '>$500K'],
+            datasets: [{
+              label: 'Number of Vehicles',
+              data: [0, 0, 0, 0, 0],
+              backgroundColor: 'rgba(59, 130, 246, 0.7)',
+              borderColor: 'rgba(59, 130, 246, 1)',
+              borderWidth: 1
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: {
+                labels: { color: '#fff' }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                ticks: { color: '#9ca3af' },
+                grid: { color: '#374151' }
+              },
+              x: {
+                ticks: { color: '#9ca3af' },
+                grid: { color: '#374151' }
+              }
+            }
+          }
+        });
+        
+        // Vehicle Type Chart
+        state.chartInstances.typeChart = new Chart(typeCtx, {
+          type: 'doughnut',
+          data: {
+            labels: [],
+            datasets: [{
+              data: [],
+              backgroundColor: [
+                'rgba(59, 130, 246, 0.7)',
+                'rgba(16, 185, 129, 0.7)',
+                'rgba(245, 158, 11, 0.7)',
+                'rgba(139, 92, 246, 0.7)',
+                'rgba(239, 68, 68, 0.7)',
+                'rgba(249, 115, 22, 0.7)',
+                'rgba(165, 180, 252, 0.7)'
+              ]
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: {
+                labels: { color: '#fff' }
+              }
+            }
+          }
+        });
+        
+        updateAnalytics();
+      }
+
+      // Update Analytics Charts
+      function updateAnalytics() {
+        if (!state.chartInstances.priceChart) {
+          initCharts();
+          return;
+        }
+        
+        // Update price distribution
+        const priceRanges = [
+          state.vehicles.filter(v => v.price < 50000).length,
+          state.vehicles.filter(v => v.price >= 50000 && v.price < 100000).length,
+          state.vehicles.filter(v => v.price >= 100000 && v.price < 200000).length,
+          state.vehicles.filter(v => v.price >= 200000 && v.price < 500000).length,
+          state.vehicles.filter(v => v.price >= 500000).length
+        ];
+        
+        state.chartInstances.priceChart.data.datasets[0].data = priceRanges;
+        state.chartInstances.priceChart.update();
+        
+        // Update vehicle types
+        const typeCounts = {};
+        state.vehicles.forEach(vehicle => {
+          typeCounts[vehicle.class] = (typeCounts[vehicle.class] || 0) + 1;
+        });
+        
+        state.chartInstances.typeChart.data.labels = Object.keys(typeCounts);
+        state.chartInstances.typeChart.data.datasets[0].data = Object.values(typeCounts);
+        state.chartInstances.typeChart.update();
+      }
+
+      // Auto-update data every 5 minutes
+      setInterval(async () => {
+        try {
+          await refreshVehicleData();
+          updateLastUpdated();
+          showNotification('Data refreshed automatically via NHTSA API', 'info');
+        } catch (error) {
+          // Silent fail for auto-refresh
+        }
+      }, 5 * 60 * 1000);
+
+      // Add CSS for additional styles
+      const style = document.createElement('style');
+      style.textContent = `
+        .line-clamp-2 {
+          overflow: hidden;
+          display: -webkit-box;
+          -webkit-box-orient: vertical;
+          -webkit-line-clamp: 2;
+        }
+        .shadow-lg {
+          box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+        }
+        .transition-all {
+          transition: all 0.3s ease;
+        }
+        .transform {
+          transform: translateZ(0);
+        }
+        .backdrop-blur-sm {
+          backdrop-filter: blur(8px);
+        }
+        @keyframes zoom-slow {
+          0% { transform: scale(1); }
+          50% { transform: scale(1.05); }
+          100% { transform: scale(1); }
+        }
+        .animate-zoom-slow {
+          animation: zoom-slow 20s ease-in-out infinite;
+        }
+      `;
+      document.head.appendChild(style);
+    </script>
+  </body>
+</html>

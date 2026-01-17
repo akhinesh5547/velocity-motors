@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Car Dealing | Velocity Motors</title>
+    <link rel="icon" href="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68dcee2d9f8b3a7abc33936c/3627fb86d_logo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/framer-motion/dist/framer-motion.umd.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  </head>
+  <body class="bg-black text-white font-sans">
+    
+    <!-- Navbar -->
+    <header class="fixed w-full z-50 bg-black/80 backdrop-blur-md border-b border-gray-800">
+      <nav class="flex justify-between items-center px-4 md:px-10 py-4">
+        <div class="flex items-center space-x-2">
+          <img src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68dcee2d9f8b3a7abc33936c/3627fb86d_logo.png" class="h-7" alt="Velocity Logo" />
+          <h1 class="text-xl font-bold">VELOCITY</h1>
+        </div>
+        <ul class="hidden md:flex space-x-8 text-sm font-medium">
+          <li><a href="index.html" class="hover:text-blue-400">Home</a></li>
+          <li><a href="Cars.html" class="hover:text-blue-400">Cars</a></li>
+          <li><a href="Bikes.html" class="hover:text-blue-400">Bikes</a></li>
+          <li><a href="all vehicles.html" class="hover:text-blue-400">All Vehicles</a></li>
+          <li><a href= "car dealership.html" class="text-blue-400">Car Dealing</a></li>
+          <li><a href= "car Booking.html" class="hover:text-blue-400">Car Booking</a></li>
+        </ul>
+        
+        <!-- Search Bar -->
+        <div class="relative">
+          <input 
+            type="text" 
+            id="searchInput" 
+            placeholder="Search vehicles..." 
+            class="bg-gray-800 text-white px-4 py-2 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500 w-40 md:w-64"
+          >
+          <button 
+            id="searchButton" 
+            class="absolute right-2 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-blue-400"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </button>
+        </div>
+        
+        <button class="hidden md:block bg-blue-600 hover:bg-blue-700 px-5 py-2 rounded-full text-sm font-semibold">Login</button>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative h-80 flex items-center justify-center overflow-hidden pt-16">
+      <!-- Background Image -->
+      <div class="absolute inset-0">
+        <img src="https://images.unsplash.com/photo-1563720223185-11003d516935?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+             alt="Car Dealing Background" 
+             class="w-full h-full object-cover scale-105 animate-zoom-slow">
+        <div class="absolute inset-0 bg-black/60"></div>
+      </div>
+
+      <!-- Content -->
+      <div class="relative z-10 text-center px-5 max-w-2xl">
+        <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-4">
+          Sell Your Car <span class="text-blue-500">With Us</span>
+        </h1>
+        <p class="text-gray-300 text-base md:text-lg mb-8">
+          Get the best value for your vehicle with our premium selling platform.
+        </p>
+      </div>
+    </section>
+
+    <!-- Car Dealing Process -->
+    <section class="py-16 bg-black">
+      <div class="max-w-7xl mx-auto px-4 md:px-6">
+        <h2 class="text-2xl md:text-3xl font-bold text-blue-500 mb-2 text-center">How It Works</h2>
+        <p class="text-gray-400 mb-12 text-center">Sell your car in four simple steps</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+          <!-- Step 1 -->
+          <div class="bg-gray-900 p-6 rounded-2xl border border-gray-800 hover:border-blue-500 transition text-center">
+            <div class="text-blue-500 text-3xl mb-3">1</div>
+            <h3 class="font-bold text-xl mb-2">Submit Details</h3>
+            <p class="text-gray-400 text-sm">Fill out our simple form with your vehicle information and photos.</p>
+          </div>
+          
+          <!-- Step 2 -->
+          <div class="bg-gray-900 p-6 rounded-2xl border border-gray-800 hover:border-blue-500 transition text-center">
+            <div class="text-blue-500 text-3xl mb-3">2</div>
+            <h3 class="font-bold text-xl mb-2">Get Valuation</h3>
+            <p class="text-gray-400 text-sm">Receive a competitive market valuation within 24 hours.</p>
+          </div>
+          
+          <!-- Step 3 -->
+          <div class="bg-gray-900 p-6 rounded-2xl border border-gray-800 hover:border-blue-500 transition text-center">
+            <div class="text-blue-500 text-3xl mb-3">3</div>
+            <h3 class="font-bold text-xl mb-2">Schedule Inspection</h3>
+            <p class="text-gray-400 text-sm">Our experts will inspect your vehicle at your convenience.</p>
+          </div>
+          
+          <!-- Step 4 -->
+          <div class="bg-gray-900 p-6 rounded-2xl border border-gray-800 hover:border-blue-500 transition text-center">
+            <div class="text-blue-500 text-3xl mb-3">4</div>
+            <h3 class="font-bold text-xl mb-2">Complete Sale</h3>
+            <p class="text-gray-400 text-sm">Get paid and we handle all the paperwork for you.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sell Your Car Form -->
+    <section class="py-16 bg-gray-900">
+      <div class="max-w-4xl mx-auto px-4 md:px-6">
+        <h2 class="text-2xl md:text-3xl font-bold text-blue-500 mb-2 text-center">Sell Your Car</h2>
+        <p class="text-gray-400 mb-8 text-center">Fill out the form below to get started</p>
+        
+        <form id="carDealingForm" class="bg-black p-6 md:p-8 rounded-2xl border border-gray-800">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Make -->
+            <div>
+              <label for="make" class="block text-sm font-medium text-gray-300 mb-2">Make *</label>
+              <select id="make" name="make" required class="w-full bg-gray-800 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="">Select Make</option>
+                <option value="Porsche">Porsche</option>
+                <option value="BMW">BMW</option>
+                <option value="Mercedes">Mercedes</option>
+                <option value="Ferrari">Ferrari</option>
+                <option value="Lamborghini">Lamborghini</option>
+                <option value="Audi">Audi</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            
+            <!-- Model -->
+            <div>
+              <label for="model" class="block text-sm font-medium text-gray-300 mb-2">Model *</label>
+              <input type="text" id="model" name="model" required class="w-full bg-gray-800 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="e.g., 911 GT3 RS">
+            </div>
+            
+            <!-- Year -->
+            <div>
+              <label for="year" class="block text-sm font-medium text-gray-300 mb-2">Year *</label>
+              <select id="year" name="year" required class="w-full bg-gray-800 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="">Select Year</option>
+                <!-- Generate years from 2024 to 1990 -->
+                <script>
+                  const currentYear = new Date().getFullYear();
+                  for(let i = currentYear; i >= 1990; i--) {
+                    document.write(`<option value="${i}">${i}</option>`);
+                  }
+                </script>
+              </select>
+            </div>
+            
+            <!-- Mileage -->
+            <div>
+              <label for="mileage" class="block text-sm font-medium text-gray-300 mb-2">Mileage *</label>
+              <input type="number" id="mileage" name="mileage" required class="w-full bg-gray-800 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="e.g., 15000">
+            </div>
+            
+            <!-- Condition -->
+            <div>
+              <label for="condition" class="block text-sm font-medium text-gray-300 mb-2">Condition *</label>
+              <select id="condition" name="condition" required class="w-full bg-gray-800 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="">Select Condition</option>
+                <option value="Excellent">Excellent</option>
+                <option value="Good">Good</option>
+                <option value="Fair">Fair</option>
+                <option value="Needs Repair">Needs Repair</option>
+              </select>
+            </div>
+            
+            <!-- Price Expectation -->
+            <div>
+              <label for="price" class="block text-sm font-medium text-gray-300 mb-2">Expected Price ($) *</label>
+              <input type="number" id="price" name="price" required class="w-full bg-gray-800 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="e.g., 50000">
+            </div>
+          </div>
+          
+          <!-- Description -->
+          <div class="mt-6">
+            <label for="description" class="block text-sm font-medium text-gray-300 mb-2">Description *</label>
+            <textarea id="description" name="description" rows="4" required class="w-full bg-gray-800 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Tell us about your vehicle..."></textarea>
+          </div>
+          
+          <!-- Contact Information -->
+          <div class="mt-8">
+            <h3 class="text-lg font-semibold text-white mb-4">Contact Information</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label for="name" class="block text-sm font-medium text-gray-300 mb-2">Full Name *</label>
+                <input type="text" id="name" name="name" required class="w-full bg-gray-800 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Your full name">
+              </div>
+              
+              <div>
+                <label for="email" class="block text-sm font-medium text-gray-300 mb-2">Email *</label>
+                <input type="email" id="email" name="email" required class="w-full bg-gray-800 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="your.email@example.com">
+              </div>
+              
+              <div>
+                <label for="phone" class="block text-sm font-medium text-gray-300 mb-2">Phone *</label>
+                <input type="tel" id="phone" name="phone" required class="w-full bg-gray-800 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="(123) 456-7890">
+              </div>
+              
+              <div>
+                <label for="location" class="block text-sm font-medium text-gray-300 mb-2">Location *</label>
+                <input type="text" id="location" name="location" required class="w-full bg-gray-800 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="City, State">
+              </div>
+            </div>
+          </div>
+          
+          <!-- Submit Button -->
+          <div class="mt-8 text-center">
+            <button type="submit" class="bg-blue-600 hover:bg-blue-700 px-8 py-3 rounded-full font-semibold transition-transform transform hover:scale-105">
+              Submit Vehicle Details
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-16 bg-black">
+      <div class="max-w-7xl mx-auto px-4 md:px-6">
+        <h2 class="text-2xl md:text-3xl font-bold text-blue-500 mb-2 text-center">Why Choose Velocity Motors?</h2>
+        <p class="text-gray-400 mb-12 text-center">We make selling your car simple, fast, and profitable</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+          <!-- Feature 1 -->
+          <div class="bg-gray-900 p-6 rounded-2xl border border-gray-800 hover:border-blue-500 transition text-center">
+            <div class="text-blue-500 text-3xl mb-3">💰</div>
+            <h3 class="font-bold text-xl mb-2">Best Price Guarantee</h3>
+            <p class="text-gray-400 text-sm">We offer competitive prices based on current market trends and vehicle condition.</p>
+          </div>
+          
+          <!-- Feature 2 -->
+          <div class="bg-gray-900 p-6 rounded-2xl border border-gray-800 hover:border-blue-500 transition text-center">
+            <div class="text-blue-500 text-3xl mb-3">⚡</div>
+            <h3 class="font-bold text-xl mb-2">Fast Process</h3>
+            <p class="text-gray-400 text-sm">From valuation to payment, we complete the process in as little as 48 hours.</p>
+          </div>
+          
+          <!-- Feature 3 -->
+          <div class="bg-gray-900 p-6 rounded-2xl border border-gray-800 hover:border-blue-500 transition text-center">
+            <div class="text-blue-500 text-3xl mb-3">📄</div>
+            <h3 class="font-bold text-xl mb-2">Paperwork Handled</h3>
+            <p class="text-gray-400 text-sm">We take care of all the documentation and legal formalities for you.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-16 bg-gray-900">
+      <div class="max-w-7xl mx-auto px-4 md:px-6">
+        <h2 class="text-2xl md:text-3xl font-bold text-blue-500 mb-2 text-center">Success Stories</h2>
+        <p class="text-gray-400 mb-12 text-center">Hear from our satisfied customers</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+          <!-- Testimonial 1 -->
+          <div class="bg-black p-6 rounded-2xl border border-gray-800">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold mr-4">JD</div>
+              <div>
+                <h3 class="font-semibold">John Doe</h3>
+                <p class="text-blue-400 text-sm">Sold Porsche 911</p>
+              </div>
+            </div>
+            <p class="text-gray-400 text-sm">"Velocity Motors made selling my Porsche incredibly easy. They offered a fair price and handled everything professionally. Highly recommended!"</p>
+          </div>
+          
+          <!-- Testimonial 2 -->
+          <div class="bg-black p-6 rounded-2xl border border-gray-800">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold mr-4">SJ</div>
+              <div>
+                <h3 class="font-semibold">Sarah Johnson</h3>
+                <p class="text-blue-400 text-sm">Sold BMW M4</p>
+              </div>
+            </div>
+            <p class="text-gray-400 text-sm">"I was hesitant to sell my car online, but Velocity Motors exceeded my expectations. The process was smooth and I got a great price for my BMW."</p>
+          </div>
+          
+          <!-- Testimonial 3 -->
+          <div class="bg-black p-6 rounded-2xl border border-gray-800">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold mr-4">MR</div>
+              <div>
+                <h3 class="font-semibold">Michael Roberts</h3>
+                <p class="text-blue-400 text-sm">Sold Mercedes AMG</p>
+              </div>
+            </div>
+            <p class="text-gray-400 text-sm">"From start to finish, the team at Velocity was professional and efficient. They made selling my car a hassle-free experience."</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-16 bg-black">
+      <div class="max-w-4xl mx-auto px-4 md:px-6">
+        <h2 class="text-2xl md:text-3xl font-bold text-blue-500 mb-2 text-center">Frequently Asked Questions</h2>
+        <p class="text-gray-400 mb-12 text-center">Find answers to common questions about selling your car</p>
+        
+        <div class="space-y-4">
+          <!-- FAQ 1 -->
+          <div class="bg-gray-900 p-6 rounded-2xl border border-gray-800">
+            <button class="flex justify-between items-center w-full text-left" onclick="toggleFAQ(1)">
+              <h3 class="font-semibold">How long does the selling process take?</h3>
+              <svg id="faq-icon-1" class="w-5 h-5 text-blue-500 transform rotate-0 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div id="faq-content-1" class="mt-4 text-gray-400 text-sm hidden">
+              The entire process typically takes 2-5 days from initial contact to final payment. This includes vehicle inspection, documentation, and fund transfer.
+            </div>
+          </div>
+          
+          <!-- FAQ 2 -->
+          <div class="bg-gray-900 p-6 rounded-2xl border border-gray-800">
+            <button class="flex justify-between items-center w-full text-left" onclick="toggleFAQ(2)">
+              <h3 class="font-semibold">What documents do I need to sell my car?</h3>
+              <svg id="faq-icon-2" class="w-5 h-5 text-blue-500 transform rotate-0 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div id="faq-content-2" class="mt-4 text-gray-400 text-sm hidden">
+              You'll need the vehicle title, registration, your driver's license, and service records if available. We'll guide you through any additional requirements.
+            </div>
+          </div>
+          
+          <!-- FAQ 3 -->
+          <div class="bg-gray-900 p-6 rounded-2xl border border-gray-800">
+            <button class="flex justify-between items-center w-full text-left" onclick="toggleFAQ(3)">
+              <h3 class="font-semibold">Do I need to get my car inspected before selling?</h3>
+              <svg id="faq-icon-3" class="w-5 h-5 text-blue-500 transform rotate-0 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div id="faq-content-3" class="mt-4 text-gray-400 text-sm hidden">
+              No, our experts will conduct a comprehensive inspection as part of the process. You just need to provide basic information and photos initially.
+            </div>
+          </div>
+          
+          <!-- FAQ 4 -->
+          <div class="bg-gray-900 p-6 rounded-2xl border border-gray-800">
+            <button class="flex justify-between items-center w-full text-left" onclick="toggleFAQ(4)">
+              <h3 class="font-semibold">How is the selling price determined?</h3>
+              <svg id="faq-icon-4" class="w-5 h-5 text-blue-500 transform rotate-0 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div id="faq-content-4" class="mt-4 text-gray-400 text-sm hidden">
+              We consider multiple factors including market value, vehicle condition, mileage, service history, and current demand for your specific model.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-16 bg-gradient-to-r from-blue-600 to-purple-700 text-center">
+      <h2 class="text-2xl md:text-3xl font-bold mb-3">Ready to Sell Your Car?</h2>
+      <p class="text-gray-100 mb-6 md:mb-8">Get the best value for your vehicle with our premium selling platform.</p>
+      <a href="#carDealingForm" class="bg-white text-blue-600 font-semibold px-6 md:px-8 py-3 rounded-full hover:bg-gray-100 inline-block">Start Selling Now →</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 bg-black border-t border-gray-800 text-center">
+      <img src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68dcee2d9f8b3a7abc33936c/3627fb86d_logo.png" class="h-6 mx-auto mb-2" alt="Velocity Logo" />
+      <h3 class="font-semibold text-white text-sm">Premium Automotive Collection</h3>
+      <p class="text-gray-500 text-xs mt-2">© 2024 Velocity. All rights reserved.</p>
+    </footer>
+
+    <!-- Tailwind Animation -->
+    <style>
+    @keyframes zoom-slow {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    .animate-zoom-slow {
+      animation: zoom-slow 20s ease-in-out infinite;
+    }
+    </style>
+
+    <!-- JavaScript for Car Dealing Functionality -->
+    <script>
+      // Form submission handler
+      document.getElementById('carDealingForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Get form data
+        const formData = new FormData(this);
+        const vehicleData = {
+          make: formData.get('make'),
+          model: formData.get('model'),
+          year: formData.get('year'),
+          mileage: formData.get('mileage'),
+          condition: formData.get('condition'),
+          price: formData.get('price'),
+          description: formData.get('description'),
+          name: formData.get('name'),
+          email: formData.get('email'),
+          phone: formData.get('phone'),
+          location: formData.get('location')
+        };
+        
+        // Show loading state
+        const submitButton = this.querySelector('button[type="submit"]');
+        const originalText = submitButton.textContent;
+        submitButton.textContent = 'Submitting...';
+        submitButton.disabled = true;
+        
+        // Simulate API call
+        setTimeout(() => {
+          // Show success message
+          alert('Thank you for submitting your vehicle details! Our team will contact you within 24 hours with a valuation.');
+          
+          // Reset form
+          this.reset();
+          
+          // Restore button
+          submitButton.textContent = originalText;
+          submitButton.disabled = false;
+        }, 1500);
+      });
+      
+      // FAQ toggle functionality
+      function toggleFAQ(id) {
+        const content = document.getElementById(`faq-content-${id}`);
+        const icon = document.getElementById(`faq-icon-${id}`);
+        
+        if (content.classList.contains('hidden')) {
+          content.classList.remove('hidden');
+          icon.classList.add('rotate-180');
+        } else {
+          content.classList.add('hidden');
+          icon.classList.remove('rotate-180');
+        }
+      }
+      
+      // Search functionality (same as main page)
+      const searchInput = document.getElementById('searchInput');
+      const searchButton = document.getElementById('searchButton');
+      
+      searchButton.addEventListener('click', function() {
+        const query = searchInput.value.trim();
+        if (query) {
+          window.location.href = `all vehicles.html?search=${encodeURIComponent(query)}`;
+        }
+      });
+      
+      searchInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+          const query = searchInput.value.trim();
+          if (query) {
+            window.location.href = `all vehicles.html?search=${encodeURIComponent(query)}`;
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

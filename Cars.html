@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Velocity Motors | Cars Collection</title>
+    <link
+      rel="icon"
+      href="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68dcee2d9f8b3a7abc33936c/3627fb86d_logo.png"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @keyframes zoom-slow {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+      }
+      .animate-zoom-slow {
+        animation: zoom-slow 15s ease-in-out infinite;
+      }
+    </style>
+  </head>
+  <body class="bg-black text-white font-sans">
+    <!-- Navbar -->
+    <header class="fixed w-full z-50 bg-black/80 backdrop-blur-md border-b border-gray-800">
+      <nav class="flex justify-between items-center px-4 md:px-10 py-4">
+        <div class="flex items-center space-x-2">
+          <img
+            src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68dcee2d9f8b3a7abc33936c/3627fb86d_logo.png"
+            class="h-7"
+            alt="Velocity Logo"
+          />
+          <h1 class="text-xl font-bold">VELOCITY</h1>
+        </div>
+        <ul class="hidden md:flex space-x-8 text-sm font-medium">
+          <li><a href="index.html" class="hover:text-blue-400">Home</a></li>
+          <li><a href="cars.html" class="text-blue-500 font-semibold">Cars</a></li>
+          <li><a href="bikes.html" class="hover:text-blue-400">Bikes</a></li>
+          <li><a href="all vehicles.html" class="hover:text-blue-400">All Vehicles</a></li>
+          <li><a href="car dealing.html"class="hover:text-blue-400">Car Dealing</a></li>
+          <li><a href="car booking.html"class="hover:text-blue-400">Car Booking</a></li>
+        </ul>
+      <a href="/login" 
+   target="_blank"
+   rel="noopener noreferrer"
+   class="hidden md:block bg-blue-600 hover:bg-blue-700 px-5 py-2 rounded-full text-sm font-semibold transition-colors text-white no-underline">
+  Login
+</a>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden pt-16">
+      <!-- Background Image -->
+      <div class="absolute inset-0">
+        <img src="car Images/Exotic cars background.jpg" alt="Cars Background" class="w-full h-full object-cover scale-105 animate-zoom-slow">
+        <div class="absolute inset-0 bg-black/60"></div>
+      </div>
+      
+      <!-- Hero Content -->
+      <div class="relative z-10 text-center px-4">
+        <h1 class="text-4xl md:text-6xl font-bold mb-4">Our Car Collection</h1>
+        <p class="text-xl md:text-2xl text-gray-300 max-w-2xl mx-auto">
+          Discover the finest selection of luxury, sports, electric, and SUV vehicles
+        </p>
+      </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="py-10 bg-black border-b border-gray-800">
+      <div class="max-w-6xl mx-auto flex flex-wrap justify-center gap-3 px-4">
+        <button data-filter="all" class="filter-btn bg-blue-600 hover:bg-blue-700 px-5 py-2 rounded-full font-semibold transition-colors">
+          All
+        </button>
+        <button data-filter="luxury" class="filter-btn border border-gray-600 hover:border-blue-500 hover:text-blue-400 px-5 py-2 rounded-full text-gray-300 transition-colors">
+          Luxury
+        </button>
+        <button data-filter="sports" class="filter-btn border border-gray-600 hover:border-blue-500 hover:text-blue-400 px-5 py-2 rounded-full text-gray-300 transition-colors">
+          Sports
+        </button>
+        <button data-filter="electric" class="filter-btn border border-gray-600 hover:border-blue-500 hover:text-blue-400 px-5 py-2 rounded-full text-gray-300 transition-colors">
+          Electric
+        </button>
+        <button data-filter="suv" class="filter-btn border border-gray-600 hover:border-blue-500 hover:text-blue-400 px-5 py-2 rounded-full text-gray-300 transition-colors">
+          SUV
+        </button>
+      </div>
+    </section>
+
+    <!-- Cars Grid -->
+    <section class="py-16 bg-black">
+      <div class="max-w-7xl mx-auto grid sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-8 px-6">
+        <!-- Car Card Example (Add your cars below with correct data-category) -->
+        <div class="car-card luxury bg-gray-900 rounded-2xl overflow-hidden border border-gray-800 hover:border-blue-500 transition-all duration-300">
+          <img src="car Images/Mercedes S-Class.jpg" class="w-full h-48 object-cover" alt="Mercedes S-Class">
+          <div class="p-5">
+            <h3 class="font-semibold text-lg">Mercedes S-Class</h3>
+            <p class="text-blue-400 text-sm mb-2">$110,000</p>
+            <p class="text-gray-400 text-sm">Ultimate comfort and luxury.</p>
+          </div>
+        </div>
+
+        <div class="car-card sports bg-gray-900 rounded-2xl overflow-hidden border border-gray-800 hover:border-blue-500 transition-all duration-300">
+          <img src="car Images/Porsche 911 GT3 RS.png" class="w-full h-48 object-cover" alt="Porsche 911 GT3 RS">
+          <div class="p-5">
+            <h3 class="font-semibold text-lg">Porsche 911 GT3 RS</h3>
+            <p class="text-blue-400 text-sm mb-2">$223,800</p>
+            <p class="text-gray-400 text-sm">Precision-engineered motorsport DNA.</p>
+          </div>
+        </div>
+
+        <div class="car-card electric bg-gray-900 rounded-2xl overflow-hidden border border-gray-800 hover:border-blue-500 transition-all duration-300">
+          <img src="car Images/BYD.jpg" class="w-full h-48 object-cover" alt="BYD">
+          <div class="p-5">
+            <h3 class="font-semibold text-lg">BYD</h3>
+            <p class="text-blue-400 text-sm mb-2">$135,000</p>
+            <p class="text-gray-400 text-sm">Electric power. Unmatched acceleration.</p>
+          </div>
+        </div>
+
+        <div class="car-card suv bg-gray-900 rounded-2xl overflow-hidden border border-gray-800 hover:border-blue-500 transition-all duration-300">
+          <img src="car Images/Mercedes Benz G63 (2).jpg" class="w-full h-48 object-cover" alt="Mercedes Benz G63">
+          <div class="p-5">
+            <h3 class="font-semibold text-lg">Mercedes Benz G63</h3>
+            <p class="text-blue-400 text-sm mb-2">$120,000</p>
+            <p class="text-gray-400 text-sm">Luxury meets off-road power.</p>
+          </div>
+        </div>
+        
+        <!-- Additional car cards for demonstration -->
+        <div class="car-card luxury bg-gray-900 rounded-2xl overflow-hidden border border-gray-800 hover:border-blue-500 transition-all duration-300">
+          <img src="car Images/BMW M4.jpg" class="w-full h-48 object-cover" alt="BMW 7 Series">
+          <div class="p-5">
+            <h3 class="font-semibold text-lg">BMW 7 Series</h3>
+            <p class="text-blue-400 text-sm mb-2">$95,000</p>
+            <p class="text-gray-400 text-sm">Executive luxury and innovation.</p>
+          </div>
+        </div>
+
+        <div class="car-card sports bg-gray-900 rounded-2xl overflow-hidden border border-gray-800 hover:border-blue-500 transition-all duration-300">
+          <img src="car Images/Lamborghini Huracan EVO.jpg" class="w-full h-48 object-cover" alt="Lamborghini Huracan">
+          <div class="p-5">
+            <h3 class="font-semibold text-lg">Lamborghini Huracan</h3>
+            <p class="text-blue-400 text-sm mb-2">$280,000</p>
+            <p class="text-gray-400 text-sm">Italian supercar excellence.</p>
+          </div>
+        </div>
+
+        <div class="car-card electric bg-gray-900 rounded-2xl overflow-hidden border border-gray-800 hover:border-blue-500 transition-all duration-300">
+          <img src="car Images/Tesla model s.jpg" class="w-full h-48 object-cover" alt="Tesla Model S">
+          <div class="p-5">
+            <h3 class="font-semibold text-lg">Tesla Model S</h3>
+            <p class="text-blue-400 text-sm mb-2">$89,990</p>
+            <p class="text-gray-400 text-sm">Leading electric performance.</p>
+          </div>
+        </div>
+
+        <div class="car-card suv bg-gray-900 rounded-2xl overflow-hidden border border-gray-800 hover:border-blue-500 transition-all duration-300">
+          <img src="car Images/Range Rover 2.jpg" class="w-full h-48 object-cover" alt="Defender">
+          <div class="p-5">
+            <h3 class="font-semibold text-lg">Defender</h3>
+            <p class="text-blue-400 text-sm mb-2">$98,000</p>
+            <p class="text-gray-400 text-sm">British luxury SUV.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter Script -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const filterButtons = document.querySelectorAll(".filter-btn");
+        const carCards = document.querySelectorAll(".car-card");
+
+        // Initialize with "All" filter active
+        filterButtons[0].classList.add("bg-blue-600", "text-white");
+        filterButtons[0].classList.remove("border", "border-gray-600", "text-gray-300");
+
+        filterButtons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const filter = btn.getAttribute("data-filter");
+
+            // Remove active state from all buttons
+            filterButtons.forEach((b) => {
+              b.classList.remove("bg-blue-600", "text-white");
+              b.classList.add("border", "border-gray-600", "text-gray-300");
+            });
+
+            // Highlight active button
+            btn.classList.remove("border", "border-gray-600", "text-gray-300");
+            btn.classList.add("bg-blue-600", "text-white");
+
+            // Filter cars
+            carCards.forEach((card) => {
+              if (filter === "all" || card.classList.contains(filter)) {
+                card.style.display = "block";
+              } else {
+                card.style.display = "none";
+              }
+            });
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

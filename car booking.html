@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Car Booking | Velocity Motors</title>
+    <link rel="icon" href="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68dcee2d9f8b3a7abc33936c/3627fb86d_logo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/framer-motion/dist/framer-motion.umd.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  </head>
+  <body class="bg-black text-white font-sans">
+    
+    <!-- Navbar -->
+    <header class="fixed w-full z-50 bg-black/80 backdrop-blur-md border-b border-gray-800">
+      <nav class="flex justify-between items-center px-4 md:px-10 py-4">
+        <div class="flex items-center space-x-2">
+          <img src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68dcee2d9f8b3a7abc33936c/3627fb86d_logo.png" class="h-7" alt="Velocity Logo" />
+          <h1 class="text-xl font-bold">VELOCITY</h1>
+        </div>
+        <ul class="hidden md:flex space-x-8 text-sm font-medium">
+          <li><a href="index.html" class="hover:text-blue-400">Home</a></li>
+          <li><a href="Cars.html" class="hover:text-blue-400">Cars</a></li>
+          <li><a href="Bikes.html" class="hover:text-blue-400">Bikes</a></li>
+          <li><a href="all vehicles.html" class="hover:text-blue-400">All Vehicles</a></li>
+          <li><a href= "car dealing.html" class="hover:text-blue-400">Car Dealing</a></li>
+          <li><a href= "car booking.html" class="text-blue-400">Car Booking</a></li>
+        </ul>
+        
+        <!-- Search Bar -->
+        <div class="relative">
+          <input 
+            type="text" 
+            id="searchInput" 
+            placeholder="Search vehicles..." 
+            class="bg-gray-800 text-white px-4 py-2 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500 w-40 md:w-64"
+          >
+          <button 
+            id="searchButton" 
+            class="absolute right-2 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-blue-400"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </button>
+        </div>
+        
+        <button class="hidden md:block bg-blue-600 hover:bg-blue-700 px-5 py-2 rounded-full text-sm font-semibold">Login</button>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative h-80 flex items-center justify-center overflow-hidden pt-16">
+      <!-- Background Image -->
+      <div class="absolute inset-0">
+        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+             alt="Car Booking Background" 
+             class="w-full h-full object-cover scale-105 animate-zoom-slow">
+        <div class="absolute inset-0 bg-black/60"></div>
+      </div>
+
+      <!-- Content -->
+      <div class="relative z-10 text-center px-5 max-w-2xl">
+        <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-4">
+          Book Your <span class="text-blue-500">Dream Car</span>
+        </h1>
+        <p class="text-gray-300 text-base md:text-lg mb-8">
+          Reserve your premium vehicle for a test drive or purchase.
+        </p>
+      </div>
+    </section>
+
+    <!-- Booking Process -->
+    <section class="py-16 bg-black">
+      <div class="max-w-7xl mx-auto px-4 md:px-6">
+        <h2 class="text-2xl md:text-3xl font-bold text-blue-500 mb-2 text-center">How To Book</h2>
+        <p class="text-gray-400 mb-12 text-center">Secure your vehicle in three simple steps</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+          <!-- Step 1 -->
+          <div class="bg-gray-900 p-6 rounded-2xl border border-gray-800 hover:border-blue-500 transition text-center">
+            <div class="text-blue-500 text-3xl mb-3">1</div>
+            <h3 class="font-bold text-xl mb-2">Select Vehicle</h3>
+            <p class="text-gray-400 text-sm">Choose from our premium collection of cars and bikes.</p>
+          </div>
+          
+          <!-- Step 2 -->
+          <div class="bg-gray-900 p-6 rounded-2xl border border-gray-800 hover:border-blue-500 transition text-center">
+            <div class="text-blue-500 text-3xl mb-3">2</div>
+            <h3 class="font-bold text-xl mb-2">Provide Details</h3>
+            <p class="text-gray-400 text-sm">Fill out your information and preferred booking date.</p>
+          </div>
+          
+          <!-- Step 3 -->
+          <div class="bg-gray-900 p-6 rounded-2xl border border-gray-800 hover:border-blue-500 transition text-center">
+            <div class="text-blue-500 text-3xl mb-3">3</div>
+            <h3 class="font-bold text-xl mb-2">Confirm Booking</h3>
+            <p class="text-gray-400 text-sm">Receive confirmation and prepare for your experience.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking Form -->
+    <section class="py-16 bg-gray-900">
+      <div class="max-w-4xl mx-auto px-4 md:px-6">
+        <h2 class="text-2xl md:text-3xl font-bold text-blue-500 mb-2 text-center">Book Your Vehicle</h2>
+        <p class="text-gray-400 mb-8 text-center">Fill out the form below to reserve your vehicle</p>
+        
+        <form id="bookingForm" class="bg-black p-6 md:p-8 rounded-2xl border border-gray-800">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Vehicle Selection -->
+            <div class="md:col-span-2">
+              <label for="vehicle" class="block text-sm font-medium text-gray-300 mb-2">Select Vehicle *</label>
+              <select id="vehicle" name="vehicle" required class="w-full bg-gray-800 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="">Choose a Vehicle</option>
+                <option value="porsche-911">Porsche 911 GT3 RS - $223,800</option>
+                <option value="ferrari-sf90">Ferrari SF90 Stradale - $625,000</option>
+                <option value="lamborghini-aventador">Lamborghini Aventador SVJ - $517,770</option>
+                <option value="bmw-m8">BMW M8 Competition - $130,000</option>
+                <option value="mercedes-amg">Mercedes AMG GT - $115,000</option>
+                <option value="porsche-taycan">Porsche Taycan Turbo - $185,000</option>
+                <option value="ducati-panigale">Ducati Panigale V4 R - $40,000</option>
+              </select>
+            </div>
+            
+            <!-- Booking Type -->
+            <div class="md:col-span-2">
+              <label class="block text-sm font-medium text-gray-300 mb-2">Booking Type *</label>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <label class="flex items-center bg-gray-800 p-4 rounded-lg cursor-pointer hover:bg-gray-700">
+                  <input type="radio" name="bookingType" value="test-drive" class="text-blue-500 focus:ring-blue-500" required>
+                  <span class="ml-3 text-sm">Test Drive</span>
+                </label>
+                <label class="flex items-center bg-gray-800 p-4 rounded-lg cursor-pointer hover:bg-gray-700">
+                  <input type="radio" name="bookingType" value="purchase" class="text-blue-500 focus:ring-blue-500">
+                  <span class="ml-3 text-sm">Purchase</span>
+                </label>
+                <label class="flex items-center bg-gray-800 p-4 rounded-lg cursor-pointer hover:bg-gray-700">
+                  <input type="radio" name="bookingType" value="consultation" class="text-blue-500 focus:ring-blue-500">
+                  <span class="ml-3 text-sm">Consultation</span>
+                </label>
+              </div>
+            </div>
+            
+            <!-- Date & Time -->
+            <div>
+              <label for="date" class="block text-sm font-medium text-gray-300 mb-2">Preferred Date *</label>
+              <input type="date" id="date" name="date" required class="w-full bg-gray-800 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            
+            <div>
+              <label for="time" class="block text-sm font-medium text-gray-300 mb-2">Preferred Time *</label>
+              <select id="time" name="time" required class="w-full bg-gray-800 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="">Select Time</option>
+                <option value="09:00">9:00 AM</option>
+                <option value="10:00">10:00 AM</option>
+                <option value="11:00">11:00 AM</option>
+                <option value="12:00">12:00 PM</option>
+                <option value="13:00">1:00 PM</option>
+                <option value="14:00">2:00 PM</option>
+                <option value="15:00">3:00 PM</option>
+                <option value="16:00">4:00 PM</option>
+              </select>
+            </div>
+            
+            <!-- Personal Information -->
+            <div>
+              <label for="firstName" class="block text-sm font-medium text-gray-300 mb-2">First Name *</label>
+              <input type="text" id="firstName" name="firstName" required class="w-full bg-gray-800 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Your first name">
+            </div>
+            
+            <div>
+              <label for="lastName" class="block text-sm font-medium text-gray-300 mb-2">Last Name *</label>
+              <input type="text" id="lastName" name="lastName" required class="w-full bg-gray-800 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Your last name">
+            </div>
+            
+            <div>
+              <label for="email" class="block text-sm font-medium text-gray-300 mb-2">Email *</label>
+              <input type="email" id="email" name="email" required class="w-full bg-gray-800 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="your.email@example.com">
+            </div>
+            
+            <div>
+              <label for="phone" class="block text-sm font-medium text-gray-300 mb-2">Phone *</label>
+              <input type="tel" id="phone" name="phone" required class="w-full bg-gray-800 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="(123) 456-7890">
+            </div>
+            
+            <!-- Location -->
+            <div class="md:col-span-2">
+              <label for="location" class="block text-sm font-medium text-gray-300 mb-2">Preferred Location *</label>
+              <select id="location" name="location" required class="w-full bg-gray-800 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="">Select Location</option>
+                <option value="new-york">New York Showroom</option>
+                <option value="los-angeles">Los Angeles Showroom</option>
+                <option value="miami">Miami Showroom</option>
+                <option value="chicago">Chicago Showroom</option>
+                <option value="dallas">Dallas Showroom</option>
+              </select>
+            </div>
+            
+            <!-- Additional Notes -->
+            <div class="md:col-span-2">
+              <label for="notes" class="block text-sm font-medium text-gray-300 mb-2">Additional Notes</label>
+              <textarea id="notes" name="notes" rows="3" class="w-full bg-gray-800 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Any special requests or requirements..."></textarea>
+            </div>
+          </div>
+          
+          <!-- Submit Button -->
+          <div class="mt-8 text-center">
+            <button type="submit" class="bg-blue-600 hover:bg-blue-700 px-8 py-3 rounded-full font-semibold transition-transform transform hover:scale-105">
+              Confirm Booking
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="py-16 bg-black">
+      <div class="max-w-7xl mx-auto px-4 md:px-6">
+        <h2 class="text-2xl md:text-3xl font-bold text-blue-500 mb-2 text-center">Why Book With Us?</h2>
+        <p class="text-gray-400 mb-12 text-center">Experience the Velocity Motors difference</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+          <!-- Benefit 1 -->
+          <div class="bg-gray-900 p-6 rounded-2xl border border-gray-800 hover:border-blue-500 transition text-center">
+            <div class="text-blue-500 text-3xl mb-3">🛡️</div>
+            <h3 class="font-bold text-xl mb-2">Priority Access</h3>
+            <p class="text-gray-400 text-sm">Be the first to experience our latest premium vehicles.</p>
+          </div>
+          
+          <!-- Benefit 2 -->
+          <div class="bg-gray-900 p-6 rounded-2xl border border-gray-800 hover:border-blue-500 transition text-center">
+            <div class="text-blue-500 text-3xl mb-3">👨‍🔧</div>
+            <h3 class="font-bold text-xl mb-2">Expert Consultation</h3>
+            <p class="text-gray-400 text-sm">Get personalized advice from our automotive specialists.</p>
+          </div>
+          
+          <!-- Benefit 3 -->
+          <div class="bg-gray-900 p-6 rounded-2xl border border-gray-800 hover:border-blue-500 transition text-center">
+            <div class="text-blue-500 text-3xl mb-3">⚡</div>
+            <h3 class="font-bold text-xl mb-2">Flexible Scheduling</h3>
+            <p class="text-gray-400 text-sm">Book at your convenience with our flexible time slots.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-16 bg-gray-900">
+      <div class="max-w-7xl mx-auto px-4 md:px-6">
+        <h2 class="text-2xl md:text-3xl font-bold text-blue-500 mb-2 text-center">Customer Experiences</h2>
+        <p class="text-gray-400 mb-12 text-center">Hear from our satisfied customers</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+          <!-- Testimonial 1 -->
+          <div class="bg-black p-6 rounded-2xl border border-gray-800">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold mr-4">JD</div>
+              <div>
+                <h3 class="font-semibold">James Donovan</h3>
+                <p class="text-blue-400 text-sm">Booked Porsche 911</p>
+              </div>
+            </div>
+            <p class="text-gray-400 text-sm">"The booking process was seamless. The team at Velocity made sure my test drive was scheduled perfectly, and the experience was unforgettable!"</p>
+          </div>
+          
+          <!-- Testimonial 2 -->
+          <div class="bg-black p-6 rounded-2xl border border-gray-800">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold mr-4">SJ</div>
+              <div>
+                <h3 class="font-semibold">Sophia Johnson</h3>
+                <p class="text-blue-400 text-sm">Booked Ferrari SF90</p>
+              </div>
+            </div>
+            <p class="text-gray-400 text-sm">"I was nervous about booking such an expensive car, but the team made everything so easy. The consultation was thorough and professional."</p>
+          </div>
+          
+          <!-- Testimonial 3 -->
+          <div class="bg-black p-6 rounded-2xl border border-gray-800">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold mr-4">MR</div>
+              <div>
+                <h3 class="font-semibold">Michael Roberts</h3>
+                <p class="text-blue-400 text-sm">Booked Lamborghini Aventador</p>
+              </div>
+            </div>
+            <p class="text-gray-400 text-sm">"The booking system is fantastic! I was able to secure a test drive for the exact model I wanted at my preferred location and time."</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-16 bg-black">
+      <div class="max-w-4xl mx-auto px-4 md:px-6">
+        <h2 class="text-2xl md:text-3xl font-bold text-blue-500 mb-2 text-center">Frequently Asked Questions</h2>
+        <p class="text-gray-400 mb-12 text-center">Find answers to common questions about booking</p>
+        
+        <div class="space-y-4">
+          <!-- FAQ 1 -->
+          <div class="bg-gray-900 p-6 rounded-2xl border border-gray-800">
+            <button class="flex justify-between items-center w-full text-left" onclick="toggleFAQ(1)">
+              <h3 class="font-semibold">How far in advance should I book a test drive?</h3>
+              <svg id="faq-icon-1" class="w-5 h-5 text-blue-500 transform rotate-0 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div id="faq-content-1" class="mt-4 text-gray-400 text-sm hidden">
+              We recommend booking at least 48 hours in advance to ensure vehicle availability. For popular models, booking a week ahead is advisable.
+            </div>
+          </div>
+          
+          <!-- FAQ 2 -->
+          <div class="bg-gray-900 p-6 rounded-2xl border border-gray-800">
+            <button class="flex justify-between items-center w-full text-left" onclick="toggleFAQ(2)">
+              <h3 class="font-semibold">What documents do I need to bring for a test drive?</h3>
+              <svg id="faq-icon-2" class="w-5 h-5 text-blue-500 transform rotate-0 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div id="faq-content-2" class="mt-4 text-gray-400 text-sm hidden">
+              You'll need a valid driver's license and proof of insurance. For certain high-performance vehicles, we may require additional verification.
+            </div>
+          </div>
+          
+          <!-- FAQ 3 -->
+          <div class="bg-gray-900 p-6 rounded-2xl border border-gray-800">
+            <button class="flex justify-between items-center w-full text-left" onclick="toggleFAQ(3)">
+              <h3 class="font-semibold">Can I cancel or reschedule my booking?</h3>
+              <svg id="faq-icon-3" class="w-5 h-5 text-blue-500 transform rotate-0 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div id="faq-content-3" class="mt-4 text-gray-400 text-sm hidden">
+              Yes, you can cancel or reschedule up to 24 hours before your appointment without any fees. Contact our team to make changes.
+            </div>
+          </div>
+          
+          <!-- FAQ 4 -->
+          <div class="bg-gray-900 p-6 rounded-2xl border border-gray-800">
+            <button class="flex justify-between items-center w-full text-left" onclick="toggleFAQ(4)">
+              <h3 class="font-semibold">Is there a deposit required for booking?</h3>
+              <svg id="faq-icon-4" class="w-5 h-5 text-blue-500 transform rotate-0 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div id="faq-content-4" class="mt-4 text-gray-400 text-sm hidden">
+              For test drives, no deposit is required. For purchase consultations or vehicle reservations, a refundable deposit may be requested for certain high-demand models.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-16 bg-gradient-to-r from-blue-600 to-purple-700 text-center">
+      <h2 class="text-2xl md:text-3xl font-bold mb-3">Ready to Experience Excellence?</h2>
+      <p class="text-gray-100 mb-6 md:mb-8">Book your premium vehicle today and experience the future of driving.</p>
+      <a href="#bookingForm" class="bg-white text-blue-600 font-semibold px-6 md:px-8 py-3 rounded-full hover:bg-gray-100 inline-block">Book Now →</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 bg-black border-t border-gray-800 text-center">
+      <img src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68dcee2d9f8b3a7abc33936c/3627fb86d_logo.png" class="h-6 mx-auto mb-2" alt="Velocity Logo" />
+      <h3 class="font-semibold text-white text-sm">Premium Automotive Collection</h3>
+      <p class="text-gray-500 text-xs mt-2">© 2024 Velocity. All rights reserved.</p>
+    </footer>
+
+    <!-- Tailwind Animation -->
+    <style>
+    @keyframes zoom-slow {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    .animate-zoom-slow {
+      animation: zoom-slow 20s ease-in-out infinite;
+    }
+    </style>
+
+    <!-- JavaScript for Booking Functionality -->
+    <script>
+      // Form submission handler
+      document.getElementById('bookingForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Get form data
+        const formData = new FormData(this);
+        const bookingData = {
+          vehicle: formData.get('vehicle'),
+          bookingType: formData.get('bookingType'),
+          date: formData.get('date'),
+          time: formData.get('time'),
+          firstName: formData.get('firstName'),
+          lastName: formData.get('lastName'),
+          email: formData.get('email'),
+          phone: formData.get('phone'),
+          location: formData.get('location'),
+          notes: formData.get('notes')
+        };
+        
+        // Validate date is not in the past
+        const selectedDate = new Date(bookingData.date);
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        
+        if (selectedDate < today) {
+          alert('Please select a future date for your booking.');
+          return;
+        }
+        
+        // Show loading state
+        const submitButton = this.querySelector('button[type="submit"]');
+        const originalText = submitButton.textContent;
+        submitButton.textContent = 'Processing...';
+        submitButton.disabled = true;
+        
+        // Simulate API call
+        setTimeout(() => {
+          // Show success message with booking details
+          const vehicleName = document.getElementById('vehicle').options[document.getElementById('vehicle').selectedIndex].text;
+          const bookingTypeText = document.querySelector(`input[name="bookingType"]:checked`).nextElementSibling.textContent;
+          
+          alert(`Thank you for your booking, ${bookingData.firstName}!\n\nBooking Details:\n- Vehicle: ${vehicleName}\n- Type: ${bookingTypeText}\n- Date: ${bookingData.date}\n- Time: ${bookingData.time}\n- Location: ${bookingData.location}\n\nOur team will contact you within 24 hours to confirm your appointment.`);
+          
+          // Reset form
+          this.reset();
+          
+          // Restore button
+          submitButton.textContent = originalText;
+          submitButton.disabled = false;
+        }, 1500);
+      });
+      
+      // Set minimum date to today
+      document.addEventListener('DOMContentLoaded', function() {
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('date').setAttribute('min', today);
+      });
+      
+      // FAQ toggle functionality
+      function toggleFAQ(id) {
+        const content = document.getElementById(`faq-content-${id}`);
+        const icon = document.getElementById(`faq-icon-${id}`);
+        
+        if (content.classList.contains('hidden')) {
+          content.classList.remove('hidden');
+          icon.classList.add('rotate-180');
+        } else {
+          content.classList.add('hidden');
+          icon.classList.remove('rotate-180');
+        }
+      }
+      
+      // Search functionality (same as main page)
+      const searchInput = document.getElementById('searchInput');
+      const searchButton = document.getElementById('searchButton');
+      
+      searchButton.addEventListener('click', function() {
+        const query = searchInput.value.trim();
+        if (query) {
+          window.location.href = `all vehicles.html?search=${encodeURIComponent(query)}`;
+        }
+      });
+      
+      searchInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+          const query = searchInput.value.trim();
+          if (query) {
+            window.location.href = `all vehicles.html?search=${encodeURIComponent(query)}`;
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

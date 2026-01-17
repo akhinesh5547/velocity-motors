@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | Velocity Motors</title>
+    <link rel="icon" href="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68dcee2d9f8b3a7abc33936c/3627fb86d_logo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Toast notifications -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <style>
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .animate-fade-in {
+        animation: fadeIn 0.6s ease-out;
+      }
+      .gradient-border {
+        position: relative;
+        border-radius: 0.75rem;
+      }
+      .gradient-border::before {
+        content: '';
+        position: absolute;
+        top: -2px;
+        left: -2px;
+        right: -2px;
+        bottom: -2px;
+        background: linear-gradient(45deg, #3b82f6, #8b5cf6, #3b82f6);
+        border-radius: 0.875rem;
+        z-index: -1;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+      .gradient-border:hover::before {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body class="bg-black text-white font-sans min-h-screen">
+    
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center hidden">
+      <div class="text-center">
+        <div class="inline-block animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-blue-500 mb-4"></div>
+        <p class="text-white text-lg">Loading...</p>
+        <p id="loadingText" class="text-gray-400 text-sm mt-2"></p>
+      </div>
+    </div>
+
+    <!-- Navbar -->
+    <header class="fixed w-full z-40 bg-black/80 backdrop-blur-md border-b border-gray-800">
+      <nav class="flex justify-between items-center px-4 md:px-10 py-4">
+        <div class="flex items-center space-x-2">
+          <a href="index.html" class="flex items-center space-x-2 hover:opacity-80 transition-opacity">
+            <img src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68dcee2d9f8b3a7abc33936c/3627fb86d_logo.png" class="h-7" alt="Velocity Logo" />
+            <h1 class="text-xl font-bold">VELOCITY</h1>
+          </a>
+        </div>
+        <div class="text-sm text-gray-400">
+          New to Velocity? 
+          <a href="signup.html" class="text-blue-400 hover:text-blue-300 ml-1 font-semibold transition-colors">Create Account</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pt-24 min-h-screen flex flex-col md:flex-row">
+      <!-- Left Side - Branding and Info -->
+      <div class="md:w-1/2 bg-gradient-to-br from-gray-900 to-black p-8 md:p-16 flex flex-col justify-between relative overflow-hidden">
+        <!-- Animated Background -->
+        <div class="absolute inset-0">
+          <div class="absolute inset-0 bg-gradient-to-br from-blue-900/20 to-purple-900/20"></div>
+          <div class="absolute top-10 right-10 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl"></div>
+          <div class="absolute bottom-10 left-10 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl"></div>
+        </div>
+        
+        <!-- Content -->
+        <div class="relative z-10">
+          <div class="mb-12 animate-fade-in">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">
+              Welcome Back to 
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-purple-600">Velocity</span>
+            </h2>
+            <p class="text-gray-300 text-lg">
+              Sign in to access your personalized vehicle collection, saved searches, and premium features.
+            </p>
+          </div>
+          
+          <!-- Features List -->
+          <div class="space-y-6 mb-12">
+            <div class="flex items-start space-x-4 animate-fade-in" style="animation-delay: 0.1s">
+              <div class="bg-blue-600/20 p-3 rounded-xl">
+                <i class="fas fa-bolt text-blue-400 text-xl"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-lg">Live API Access</h3>
+                <p class="text-gray-400">Real-time vehicle data and specifications</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start space-x-4 animate-fade-in" style="animation-delay: 0.2s">
+              <div class="bg-green-600/20 p-3 rounded-xl">
+                <i class="fas fa-chart-line text-green-400 text-xl"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-lg">Advanced Analytics</h3>
+                <p class="text-gray-400">Track preferences and market trends</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start space-x-4 animate-fade-in" style="animation-delay: 0.3s">
+              <div class="bg-orange-600/20 p-3 rounded-xl">
+                <i class="fas fa-globe text-orange-400 text-xl"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-lg">Web Search Integration</h3>
+                <p class="text-gray-400">Search vehicle reviews and news</p>
+              </div>
+            </div>
+
+            <div class="flex items-start space-x-4 animate-fade-in" style="animation-delay: 0.4s">
+              <div class="bg-purple-600/20 p-3 rounded-xl">
+                <i class="fas fa-heart text-purple-400 text-xl"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-lg">Save Favorites</h3>
+                <p class="text-gray-400">Bookmark your favorite vehicles</p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Testimonials -->
+          <div class="bg-gray-900/50 backdrop-blur-sm rounded-xl p-6 border border-gray-800 animate-fade-in" style="animation-delay: 0.5s">
+            <div class="flex items-center mb-4">
+              <div class="text-yellow-400 text-xl">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+              </div>
+              <span class="ml-2 text-gray-300">4.9/5 from 2,400+ users</span>
+            </div>
+            <p class="text-gray-300 italic mb-4">
+              "The API-powered data and web search features saved me hours of research time. Best automotive platform out there!"
+            </p>
+            <div class="flex items-center">
+              <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-purple-600 rounded-full flex items-center justify-center mr-3">
+                <span class="font-bold text-sm">AM</span>
+              </div>
+              <div>
+                <p class="font-semibold">Alex Morgan</p>
+                <p class="text-gray-400 text-sm">Automotive Journalist</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="relative z-10 mt-12 pt-6 border-t border-gray-800">
+          <p class="text-gray-500 text-sm">
+            © 2024 Velocity Motors. All rights reserved.<br>
+            Powered by NHTSA API & Brave Search API
+          </p>
+        </div>
+      </div>
+      
+      <!-- Right Side - Login Form -->
+      <div class="md:w-1/2 p-8 md:p-16 flex items-center justify-center bg-gradient-to-b from-black to-gray-900">
+        <div class="max-w-md w-full">
+          <div class="text-center mb-10 animate-fade-in">
+            <h2 class="text-3xl font-bold mb-2">Login to Your Account</h2>
+            <p class="text-gray-400">Access your personalized dashboard and features</p>
+          </div>
+          
+          <!-- Login Form -->
+          <form id="loginForm" class="space-y-6">
+            <!-- Email -->
+            <div class="animate-fade-in" style="animation-delay: 0.1s">
+              <label for="email" class="block text-gray-300 text-sm font-medium mb-2">
+                <i class="fas fa-envelope mr-2 text-blue-400"></i>Email Address
+              </label>
+              <div class="relative">
+                <input 
+                  type="email" 
+                  id="email" 
+                  name="email"
+                  required
+                  class="w-full bg-gray-900/50 backdrop-blur-sm border border-gray-700 rounded-xl py-4 px-4 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 hover:border-gray-600"
+                  placeholder="Enter your email"
+                  autocomplete="email"
+                  value="demo@velocity.com"
+                >
+                <div class="absolute right-3 top-1/2 transform -translate-y-1/2">
+                  <i class="fas fa-check-circle text-green-400 hidden" id="emailValid"></i>
+                </div>
+              </div>
+              <p class="text-xs text-gray-500 mt-1">We'll never share your email with anyone else.</p>
+            </div>
+            
+            <!-- Password -->
+            <div class="animate-fade-in" style="animation-delay: 0.2s">
+              <div class="flex justify-between items-center mb-2">
+                <label for="password" class="block text-gray-300 text-sm font-medium">
+                  <i class="fas fa-lock mr-2 text-blue-400"></i>Password
+                </label>
+                <a href="#" onclick="showForgotPassword()" class="text-xs text-blue-400 hover:text-blue-300 transition-colors">
+                  Forgot password?
+                </a>
+              </div>
+              <div class="relative">
+                <input 
+                  type="password" 
+                  id="password" 
+                  name="password"
+                  required
+                  class="w-full bg-gray-900/50 backdrop-blur-sm border border-gray-700 rounded-xl py-4 px-4 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 hover:border-gray-600"
+                  placeholder="Enter your password"
+                  autocomplete="current-password"
+                  value="demo123"
+                >
+                <button 
+                  type="button" 
+                  id="togglePassword"
+                  class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-white transition-colors"
+                >
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+              <div class="flex items-center mt-2">
+                <div class="w-full bg-gray-700 rounded-full h-1.5">
+                  <div id="passwordStrength" class="bg-green-500 h-1.5 rounded-full" style="width: 80%"></div>
+                </div>
+                <span class="text-xs text-green-400 ml-2">Strong</span>
+              </div>
+            </div>
+            
+            <!-- Remember Me -->
+            <div class="flex items-center animate-fade-in" style="animation-delay: 0.3s">
+              <input 
+                type="checkbox" 
+                id="remember"
+                name="remember"
+                class="h-5 w-5 bg-gray-900 border-gray-700 rounded text-blue-600 focus:ring-blue-500 focus:ring-offset-gray-900 cursor-pointer"
+                checked
+              >
+              <label for="remember" class="ml-3 text-sm text-gray-300 cursor-pointer">
+                Keep me logged in for 30 days
+              </label>
+            </div>
+            
+            <!-- Login Button -->
+            <div class="animate-fade-in" style="animation-delay: 0.4s">
+              <button 
+                type="submit"
+                id="loginButton"
+                class="w-full gradient-border bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900 text-white font-bold py-4 px-4 rounded-xl transition-all duration-300 transform hover:scale-[1.02] shadow-lg shadow-blue-500/30 group"
+              >
+                <span id="buttonText" class="group-hover:translate-x-1 transition-transform inline-block">
+                  Login to Dashboard
+                </span>
+                <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+              </button>
+            </div>
+            
+            <!-- Divider -->
+            <div class="relative my-8 animate-fade-in" style="animation-delay: 0.5s">
+              <div class="absolute inset-0 flex items-center">
+                <div class="w-full border-t border-gray-800"></div>
+              </div>
+              <div class="relative flex justify-center text-sm">
+                <span class="px-4 bg-gradient-to-b from-black to-gray-900 text-gray-500">Or continue with</span>
+              </div>
+            </div>
+            
+            <!-- Social Login -->
+            <div class="grid grid-cols-2 gap-4 animate-fade-in" style="animation-delay: 0.6s">
+              <button 
+                type="button"
+                onclick="loginWithGoogle()"
+                class="flex items-center justify-center bg-gray-900/50 backdrop-blur-sm hover:bg-gray-800/50 text-white py-3 px-4 rounded-xl border border-gray-800 transition-all duration-300 hover:border-gray-700 hover:shadow-lg"
+              >
+                <i class="fab fa-google text-red-400 mr-3"></i>
+                <span>Google</span>
+              </button>
+              
+              <button 
+                type="button"
+                onclick="loginWithGithub()"
+                class="flex items-center justify-center bg-gray-900/50 backdrop-blur-sm hover:bg-gray-800/50 text-white py-3 px-4 rounded-xl border border-gray-800 transition-all duration-300 hover:border-gray-700 hover:shadow-lg"
+              >
+                <i class="fab fa-github text-gray-300 mr-3"></i>
+                <span>GitHub</span>
+              </button>
+            </div>
+            
+            <!-- Sign Up Link -->
+            <div class="text-center mt-8 animate-fade-in" style="animation-delay: 0.7s">
+              <p class="text-gray-500">
+                Don't have an account? 
+                <a href="signup.html" class="text-blue-400 hover:text-blue-300 font-semibold ml-1 transition-colors">
+                  Sign up for free
+                </a>
+              </p>
+            </div>
+          </form>
+          
+          <!-- Demo Credentials -->
+          <div class="mt-8 p-4 bg-gradient-to-br from-blue-900/20 to-purple-900/20 backdrop-blur-sm rounded-xl border border-gray-800 animate-fade-in" style="animation-delay: 0.8s">
+            <h4 class="font-semibold text-gray-300 mb-3 flex items-center">
+              <i class="fas fa-key text-blue-400 mr-2"></i>
+              Demo Account (Pre-filled)
+            </h4>
+            <div class="grid grid-cols-2 gap-4 text-sm">
+              <div class="bg-black/30 p-3 rounded-lg">
+                <div class="text-gray-500 text-xs mb-1">Email</div>
+                <div class="text-gray-300 font-mono">demo@velocity.com</div>
+              </div>
+              <div class="bg-black/30 p-3 rounded-lg">
+                <div class="text-gray-500 text-xs mb-1">Password</div>
+                <div class="text-gray-300 font-mono">demo123</div>
+              </div>
+            </div>
+            <p class="text-xs text-gray-400 mt-3">
+              <i class="fas fa-info-circle mr-1"></i>
+              This is a demo account. In production, this would connect to your authentication system.
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- JavaScript -->
+    <script>
+      // Check if user is already logged in
+      function checkExistingLogin() {
+        try {
+          const rememberMe = localStorage.getItem('rememberMe');
+          const user = rememberMe === 'true' 
+            ? localStorage.getItem('velocityUser') 
+            : sessionStorage.getItem('velocityUserSession');
+          
+          if (user) {
+            const userData = JSON.parse(user);
+            const now = new Date();
+            const loginTime = new Date(userData.signedInAt);
+            const hoursSinceLogin = (now - loginTime) / (1000 * 60 * 60);
+            
+            // If logged in within last 24 hours, redirect to main page
+            if (hoursSinceLogin < 24) {
+              showNotification(`Welcome back, ${userData.name}! Redirecting...`, 'info');
+              setTimeout(() => {
+                const redirectUrl = sessionStorage.getItem('redirectAfterLogin') || 'index.html';
+                sessionStorage.removeItem('redirectAfterLogin');
+                window.location.href = redirectUrl;
+              }, 1000);
+              return true;
+            } else {
+              // Clear expired session
+              if (rememberMe === 'true') {
+                localStorage.removeItem('velocityUser');
+              } else {
+                sessionStorage.removeItem('velocityUserSession');
+              }
+              localStorage.removeItem('isLoggedIn');
+            }
+          }
+        } catch (error) {
+          console.error('Error checking login:', error);
+        }
+        return false;
+      }
+
+      // Initialize when DOM is loaded
+      document.addEventListener('DOMContentLoaded', () => {
+        console.log('Velocity Motors Login - Initializing...');
+        
+        // Check if user is already logged in
+        if (checkExistingLogin()) {
+          return;
+        }
+        
+        // Setup event listeners
+        setupEventListeners();
+        
+        // Check for redirect from other pages
+        checkForRedirect();
+        
+        // Update password strength indicator
+        updatePasswordStrength();
+      });
+
+      // Setup Event Listeners
+      function setupEventListeners() {
+        // Form submission
+        const form = document.getElementById('loginForm');
+        if (form) {
+          form.addEventListener('submit', handleLogin);
+        }
+        
+        // Toggle password visibility
+        const toggleBtn = document.getElementById('togglePassword');
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', togglePasswordVisibility);
+        }
+        
+        // Email validation on input
+        const emailInput = document.getElementById('email');
+        if (emailInput) {
+          emailInput.addEventListener('input', validateEmail);
+        }
+        
+        // Password strength on input
+        const passwordInput = document.getElementById('password');
+        if (passwordInput) {
+          passwordInput.addEventListener('input', updatePasswordStrength);
+        }
+      }
+
+      // Check for redirect parameters
+      function checkForRedirect() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const redirect = urlParams.get('redirect');
+        const message = urlParams.get('message');
+        
+        if (redirect) {
+          sessionStorage.setItem('redirectAfterLogin', redirect);
+        }
+        
+        if (message) {
+          showNotification(decodeURIComponent(message), 'info');
+        }
+      }
+
+      // Validate email format
+      function validateEmail() {
+        const email = document.getElementById('email').value;
+        const emailValidIcon = document.getElementById('emailValid');
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        
+        if (emailRegex.test(email)) {
+          emailValidIcon.classList.remove('hidden');
+          return true;
+        } else {
+          emailValidIcon.classList.add('hidden');
+          return false;
+        }
+      }
+
+      // Update password strength indicator
+      function updatePasswordStrength() {
+        const password = document.getElementById('password').value;
+        const strengthBar = document.getElementById('passwordStrength');
+        const strengthText = strengthBar.nextElementSibling;
+        
+        let strength = 0;
+        let color = 'bg-red-500';
+        let text = 'Weak';
+        
+        if (password.length >= 8) strength += 25;
+        if (/[A-Z]/.test(password)) strength += 25;
+        if (/[0-9]/.test(password)) strength += 25;
+        if (/[^A-Za-z0-9]/.test(password)) strength += 25;
+        
+        if (strength >= 75) {
+          color = 'bg-green-500';
+          text = 'Strong';
+        } else if (strength >= 50) {
+          color = 'bg-yellow-500';
+          text = 'Medium';
+        } else if (strength >= 25) {
+          color = 'bg-orange-500';
+          text = 'Fair';
+        }
+        
+        strengthBar.className = `${color} h-1.5 rounded-full transition-all duration-300`;
+        strengthBar.style.width = `${strength}%`;
+        strengthText.textContent = text;
+        strengthText.className = `text-xs ml-2 ${color.replace('bg-', 'text-')}`;
+      }
+
+      // Handle Login
+      async function handleLogin(e) {
+        e.preventDefault();
+        
+        // Get form data
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value.trim();
+        const remember = document.getElementById('remember').checked;
+        
+        // Validate inputs
+        if (!email || !password) {
+          showNotification('Please fill in all fields', 'warning');
+          return;
+        }
+        
+        if (!validateEmail()) {
+          showNotification('Please enter a valid email address', 'warning');
+          return;
+        }
+        
+        // Show loading state
+        showLoading('Authenticating...');
+        const button = document.getElementById('loginButton');
+        const buttonText = document.getElementById('buttonText');
+        const originalText = buttonText.textContent;
+        buttonText.textContent = 'Authenticating...';
+        button.disabled = true;
+        
+        // Simulate API call delay
+        await new Promise(resolve => setTimeout(resolve, 1500));
+        
+        try {
+          // Authentication logic
+          const authResult = authenticateUser(email, password);
+          
+          if (authResult.success) {
+            // Store user session
+            const userData = {
+              email: email,
+              name: authResult.name,
+              isDemo: email === 'demo@velocity.com',
+              signedInAt: new Date().toISOString(),
+              avatar: authResult.avatar,
+              role: authResult.role
+            };
+            
+            // Store based on remember me choice
+            if (remember) {
+              localStorage.setItem('velocityUser', JSON.stringify(userData));
+              localStorage.setItem('rememberMe', 'true');
+            } else {
+              sessionStorage.setItem('velocityUserSession', JSON.stringify(userData));
+              localStorage.removeItem('rememberMe');
+            }
+            
+            // Set login flag
+            localStorage.setItem('isLoggedIn', 'true');
+            
+            showNotification(`Welcome back, ${authResult.name}!`, 'success');
+            
+            // Redirect to main page
+            setTimeout(() => {
+              const redirectUrl = sessionStorage.getItem('redirectAfterLogin') || 'index.html';
+              sessionStorage.removeItem('redirectAfterLogin');
+              window.location.href = redirectUrl;
+            }, 1000);
+            
+          } else {
+            throw new Error(authResult.message || 'Invalid email or password');
+          }
+          
+        } catch (error) {
+          showNotification(error.message, 'error');
+          
+          // Shake animation for error
+          const form = document.getElementById('loginForm');
+          form.classList.add('animate-shake');
+          setTimeout(() => {
+            form.classList.remove('animate-shake');
+          }, 500);
+          
+          // Reset button state
+          buttonText.textContent = originalText;
+          button.disabled = false;
+          
+        } finally {
+          hideLoading();
+        }
+      }
+
+      // Authentication Logic
+      function authenticateUser(email, password) {
+        // Demo credentials with different roles
+        const users = [
+          { 
+            email: 'demo@velocity.com', 
+            password: 'demo123',
+            name: 'Demo User',
+            avatar: 'DU',
+            role: 'user'
+          },
+          { 
+            email: 'admin@velocity.com', 
+            password: 'admin123',
+            name: 'Administrator',
+            avatar: 'AD',
+            role: 'admin'
+          },
+          { 
+            email: 'user@velocity.com', 
+            password: 'user123',
+            name: 'Test User',
+            avatar: 'TU',
+            role: 'user'
+          },
+          { 
+            email: 'john@example.com', 
+            password: 'john123',
+            name: 'John Smith',
+            avatar: 'JS',
+            role: 'premium'
+          }
+        ];
+        
+        const user = users.find(u => u.email === email && u.password === password);
+        
+        if (user) {
+          return {
+            success: true,
+            ...user
+          };
+        } else {
+          return {
+            success: false,
+            message: 'Invalid email or password. Try demo@velocity.com / demo123'
+          };
+        }
+      }
+
+      // Toggle Password Visibility
+      function togglePasswordVisibility() {
+        const passwordInput = document.getElementById('password');
+        const toggleIcon = document.getElementById('togglePassword').querySelector('i');
+        
+        if (passwordInput.type === 'password') {
+          passwordInput.type = 'text';
+          toggleIcon.classList.remove('fa-eye');
+          toggleIcon.classList.add('fa-eye-slash');
+        } else {
+          passwordInput.type = 'password';
+          toggleIcon.classList.remove('fa-eye-slash');
+          toggleIcon.classList.add('fa-eye');
+        }
+      }
+
+      // Forgot Password Handler
+      function showForgotPassword() {
+        const email = document.getElementById('email').value;
+        if (email && validateEmail()) {
+          showNotification(`Password reset link sent to ${email}`, 'info');
+        } else {
+          showNotification('Please enter a valid email address first', 'warning');
+        }
+      }
+
+      // Social Login - Google
+      function loginWithGoogle() {
+        showNotification('Redirecting to Google authentication...', 'info');
+        showLoading('Connecting to Google...');
+        
+        // Simulate social login
+        setTimeout(() => {
+          hideLoading();
+          
+          // For demo purposes, auto-login as a Google user
+          const googleUser = {
+            email: 'google.user@example.com',
+            name: 'Google User',
+            avatar: 'GU',
+            role: 'user',
+            signedInAt: new Date().toISOString()
+          };
+          
+          sessionStorage.setItem('velocityUserSession', JSON.stringify(googleUser));
+          localStorage.setItem('isLoggedIn', 'true');
+          
+          showNotification('Logged in with Google!', 'success');
+          
+          setTimeout(() => {
+            window.location.href = 'index.html';
+          }, 1000);
+        }, 1500);
+      }
+
+      // Social Login - GitHub
+      function loginWithGithub() {
+        showNotification('Redirecting to GitHub authentication...', 'info');
+        showLoading('Connecting to GitHub...');
+        
+        // Simulate social login
+        setTimeout(() => {
+          hideLoading();
+          
+          // For demo purposes, auto-login as a GitHub user
+          const githubUser = {
+            email: 'github.user@example.com',
+            name: 'GitHub User',
+            avatar: 'GH',
+            role: 'user',
+            signedInAt: new Date().toISOString()
+          };
+          
+          sessionStorage.setItem('velocityUserSession', JSON.stringify(githubUser));
+          localStorage.setItem('isLoggedIn', 'true');
+          
+          showNotification('Logged in with GitHub!', 'success');
+          
+          setTimeout(() => {
+            window.location.href = 'index.html';
+          }, 1000);
+        }, 1500);
+      }
+
+      // Show Notification
+      function showNotification(message, type = 'info') {
+        toastr.options = {
+          positionClass: 'toast-top-right',
+          progressBar: true,
+          closeButton: true,
+          timeOut: 3000,
+          extendedTimeOut: 1000
+        };
+        
+        switch(type) {
+          case 'success':
+            toastr.success(message);
+            break;
+          case 'error':
+            toastr.error(message);
+            break;
+          case 'warning':
+            toastr.warning(message);
+            break;
+          default:
+            toastr.info(message);
+        }
+      }
+
+      // Show/Hide Loading
+      function showLoading(message = 'Loading...') {
+        document.getElementById('loadingOverlay').classList.remove('hidden');
+        document.getElementById('loadingText').textContent = message;
+      }
+
+      function hideLoading() {
+        document.getElementById('loadingOverlay').classList.add('hidden');
+      }
+
+      // Add CSS for animations
+      const style = document.createElement('style');
+      style.textContent = `
+        @keyframes shake {
+          0%, 100% { transform: translateX(0); }
+          10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+          20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+        .animate-shake {
+          animation: shake 0.5s ease-in-out;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+          width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+          background: #1f2937;
+        }
+        ::-webkit-scrollbar-thumb {
+          background: #4b5563;
+          border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+          background: #6b7280;
+        }
+      `;
+      document.head.appendChild(style);
+    </script>
+  </body>
+</html>
